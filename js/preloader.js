@@ -93,6 +93,9 @@ window.SponsaliaPreloader = (function () {
 
     // Unlock scroll & start live sky video cleanly
     document.body.classList.remove('is-locked');
+    if (window.SponsaliaScroll && typeof window.SponsaliaScroll.unlock === 'function') {
+      window.SponsaliaScroll.unlock();
+    }
     const video = document.getElementById('heroSkyVideo');
     if (video && typeof video.play === 'function') {
       video.play().catch(() => {});

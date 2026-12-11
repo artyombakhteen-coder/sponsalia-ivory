@@ -7,9 +7,12 @@
 /* --------------------------------------------------------------------------
    3. Invitation, Personal Insert, 3-Day Calendar Triptych & Pearlescent Countdown
    -------------------------------------------------------------------------- */
-.invite-personal {
+.invite-personal-wrap {
   max-width: 320px;
   margin: 0 auto 24px;
+}
+
+.invite-personal {
   padding: 14px 18px 16px;
   background-color: var(--surface-white);
   border: 1px solid rgba(203, 185, 155, 0.55);
@@ -253,7 +256,6 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
 }
 
 .countdown-card::before {
@@ -456,10 +458,14 @@
   color: var(--text-muted);
   line-height: 1.6;
   min-height: 44px;
+}
+
+.story-chapter__inner {
+  display: block;
   transition: opacity 0.22s ease;
 }
 
-.story-chapter.is-switching {
+.story-chapter__inner.is-switching {
   opacity: 0;
 }
 
@@ -1634,11 +1640,12 @@
   color: #FAF6F2;
   border-bottom: 1px dashed rgba(250, 246, 242, 0.48);
   padding-bottom: 4px;
-  transition: opacity 0.25s;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .finale__contact:hover {
-  opacity: 0.82;
+  color: #DFCFAF;
+  border-bottom-color: rgba(223, 207, 175, 0.85);
 }
 
 .finale__contact svg {

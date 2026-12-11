@@ -7,20 +7,33 @@ window.SponsaliaScroll = (function () {
   'use strict';
 
   let lenis = null;
+  let cachedHeroHeight = 640;
+  let cachedMaxScroll = 1;
+  let isHeroVisible = true;
+  let updateHeaderFn = null;
+  const pendingReveals = [];
 
   function initLenis() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || typeof window.Lenis !== 'function') return;
 
+    // Continuous exponential lerp avoids resetting easing curves on rapid wheel events
     lenis = new window.Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.1,
       smoothWheel: true,
-      touchMultiplier: 1.2
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.1
     });
 
+    if (document.body.classList.contains('is-locked')) {
+      lenis.stop();
+    }
+
     if (window.gsap && window.ScrollTrigger) {
-      lenis.on('scroll', window.ScrollTrigger.update);
+      lenis.on('scroll', () => {
+        window.ScrollTrigger.update();
+        if (updateHeaderFn) updateHeaderFn();
+      });
       window.gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
       });
@@ -73,7 +86,11 @@ window.SponsaliaScroll = (function () {
     if (!target) return;
 
     if (lenis) {
-      lenis.scrollTo(target, { offset: -72, duration: 1.05 });
+      lenis.scrollTo(target, {
+        offset: -72,
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      });
     } else {
       const y = target.getBoundingClientRect().top + window.scrollY - 72;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -123,7 +140,7 @@ window.SponsaliaScroll = (function () {
         ease: 'power3.out'
       });
 
-      // Doves glide gently UPWARD into place — zero clearProps conflict, zero drop!
+      // Doves glide gently upward into place
       if (dovesWrap) {
         window.gsap.fromTo(
           dovesWrap,
@@ -174,6 +191,59 @@ window.SponsaliaScroll = (function () {
     }
   }
 
+  // Unidirectional GSAP reveal helper: sets hidden state once, animates with .to() on enter
+  // Never resets an already revealed element backward to 0
+  function registerReveal(el, hiddenProps, shownProps, options) {
+    const opts = options || {};
+    const triggerEl = opts.trigger || el;
+    const start = opts.start || 'top 92%';
+    let revealed = false;
+
+    window.gsap.set(el, hiddenProps);
+
+    function play() {
+      if (revealed) return;
+      revealed = true;
+      window.gsap.to(el, {
+        ...shownProps,
+        overwrite: 'auto'
+      });
+      if (typeof opts.onReveal === 'function') {
+        opts.onReveal();
+      }
+    }
+
+    const st = window.ScrollTrigger.create({
+      trigger: triggerEl,
+      start,
+      once: true,
+      fastScrollEnd: true,
+      onEnter: play
+    });
+
+    pendingReveals.push({
+      el: triggerEl,
+      trigger: st,
+      isRevealed: () => revealed,
+      play
+    });
+
+    return st;
+  }
+
+  function flushVisibleReveals() {
+    const threshold = window.innerHeight * 0.95;
+    for (let i = 0; i < pendingReveals.length; i += 1) {
+      const entry = pendingReveals[i];
+      if (entry.isRevealed()) continue;
+      const rect = entry.el.getBoundingClientRect();
+      if (rect.top <= threshold || (entry.trigger && entry.trigger.progress > 0)) {
+        entry.play();
+        if (entry.trigger) entry.trigger.kill();
+      }
+    }
+  }
+
   function initCoutureAnimations() {
     const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
     const foilEls = Array.from(document.querySelectorAll('[data-foil-reveal]'));
@@ -197,6 +267,7 @@ window.SponsaliaScroll = (function () {
     }
 
     window.gsap.registerPlugin(window.ScrollTrigger);
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
 
     // 1. Subtle multi-layer Hero scroll parallax
     const hero = document.getElementById('hero');
@@ -228,39 +299,49 @@ window.SponsaliaScroll = (function () {
       });
     }
 
-    // 2. Editorial standard reveals
+    // Pause background sky video when scrolled away from Hero so lower scroll stays 60fps
+    const video = document.getElementById('heroSkyVideo');
+    if (hero && video && 'IntersectionObserver' in window) {
+      const heroIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isHeroVisible = entry.isIntersecting;
+            if (document.body.classList.contains('is-locked')) return;
+            if (isHeroVisible) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.02 }
+      );
+      heroIo.observe(hero);
+    }
+
+    // 2. Editorial standard reveals (unidirectional .to() prevents snap-backs)
     revealEls.forEach((el) => {
-      window.gsap.fromTo(
+      registerReveal(
         el,
-        { opacity: 0, y: 26 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.92,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true
-          }
-        }
+        { opacity: 0, y: 22 },
+        { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' },
+        { start: 'top 92%' }
       );
     });
 
-    // Background calligraphic watermarks gentle scroll parallax
+    // Background calligraphic watermarks gentle scroll parallax (1:1 locked with Lenis)
     watermarkEls.forEach((mark) => {
       window.gsap.fromTo(
         mark,
-        { y: -16 },
+        { y: -14 },
         {
-          y: 36,
+          y: 30,
           ease: 'none',
           scrollTrigger: {
             trigger: mark.parentElement || mark,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.6
+            scrub: true
           }
         }
       );
@@ -268,115 +349,119 @@ window.SponsaliaScroll = (function () {
 
     // 3. Calendar hand-drawn double calligraphic oval draw-in
     if (triptychEl) {
-      window.ScrollTrigger.create({
-        trigger: '.calendar-card',
-        start: 'top 84%',
+      let triptychDrawn = false;
+      const drawTriptych = () => {
+        if (triptychDrawn) return;
+        triptychDrawn = true;
+        triptychEl.classList.add('is-drawn');
+      };
+      const calTriggerEl = document.querySelector('.calendar-card') || triptychEl;
+      const triptychSt = window.ScrollTrigger.create({
+        trigger: calTriggerEl,
+        start: 'top 94%',
         once: true,
-        onEnter: () => {
-          triptychEl.classList.add('is-drawn');
-        }
+        onEnter: drawTriptych
+      });
+      pendingReveals.push({
+        el: calTriggerEl,
+        trigger: triptychSt,
+        isRevealed: () => triptychDrawn,
+        play: drawTriptych
       });
     }
 
-    // 4. Staggered Countdown Cards
-    const countdownCards = document.querySelectorAll('.countdown-card');
+    // 4. Staggered Countdown Cards (CSS transition removed so GSAP stays butter-smooth)
+    const countdownCards = Array.from(document.querySelectorAll('.countdown-card'));
     if (countdownCards.length) {
-      window.gsap.fromTo(
-        countdownCards,
-        { opacity: 0, y: 18, scale: 0.96 },
-        {
+      window.gsap.set(countdownCards, { opacity: 0, y: 18, scale: 0.96 });
+      let cardsPlayed = false;
+      const countdownGrid = document.querySelector('.countdown-grid');
+      const playCards = () => {
+        if (cardsPlayed) return;
+        cardsPlayed = true;
+        window.gsap.to(countdownCards, {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.75,
-          stagger: 0.08,
+          stagger: 0.075,
           ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '.countdown-grid',
-            start: 'top 88%',
-            once: true
-          }
-        }
-      );
+          overwrite: 'auto'
+        });
+      };
+
+      const cardsSt = window.ScrollTrigger.create({
+        trigger: countdownGrid || countdownCards[0],
+        start: 'top 92%',
+        once: true,
+        onEnter: playCards
+      });
+
+      pendingReveals.push({
+        el: countdownGrid || countdownCards[0],
+        trigger: cardsSt,
+        isRevealed: () => cardsPlayed,
+        play: playCards
+      });
     }
 
     // 5. Foil Center-Out Mask Reveal (Ornament Divider)
     foilEls.forEach((el) => {
-      window.gsap.fromTo(
+      registerReveal(
         el,
-        { opacity: 0, scale: 0.92, clipPath: 'inset(0 46% 0 46%)' },
+        { opacity: 0, scale: 0.94, clipPath: 'inset(0 44% 0 44%)' },
         {
           opacity: 0.88,
           scale: 1,
           clipPath: 'inset(0 0% 0 0%)',
-          duration: 1.15,
-          ease: 'power3.out',
-          clearProps: 'clipPath,transform',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true
-          }
-        }
-      );
-    });
-
-    // 6. Botanical & Engraving Sketch Reveal + Delicate Scroll Float
-    sketchEls.forEach((el) => {
-      window.gsap.fromTo(
-        el,
-        { opacity: 0, y: 18, scale: 0.94 },
-        {
-          opacity: 0.92,
-          y: 0,
-          scale: 1,
           duration: 1.05,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true
-          }
-        }
+          clearProps: 'clipPath'
+        },
+        { start: 'top 90%' }
       );
     });
 
-    // 7. Venue Photo Editorial Curtain + Slow Ken Burns Settle
+    // 6. Botanical & Engraving Sketch Reveal (no longer nested inside data-reveal)
+    sketchEls.forEach((el) => {
+      registerReveal(
+        el,
+        { opacity: 0, y: 16, scale: 0.95 },
+        { opacity: 0.92, y: 0, scale: 1, duration: 0.95, ease: 'power3.out' },
+        { start: 'top 90%' }
+      );
+    });
+
+    // 7. Venue Photo Editorial Curtain + Slow Ken Burns Settle (un-nested from location-postcard)
     photoEls.forEach((wrap) => {
       const img = wrap.querySelector('img');
-      window.gsap.fromTo(
+      if (img) {
+        window.gsap.set(img, { scale: 1.08 });
+      }
+      registerReveal(
         wrap,
-        { opacity: 0, clipPath: 'inset(8% 0 8% 0 round 10px)' },
+        { opacity: 0, clipPath: 'inset(7% 0 7% 0 round 12px)' },
         {
           opacity: 1,
-          clipPath: 'inset(0% 0 0% 0 round 10px)',
-          duration: 1.1,
+          clipPath: 'inset(0% 0 0% 0 round 12px)',
+          duration: 1.0,
           ease: 'power3.out',
-          clearProps: 'clipPath',
-          scrollTrigger: {
-            trigger: wrap,
-            start: 'top 86%',
-            once: true
+          clearProps: 'clipPath'
+        },
+        {
+          start: 'top 88%',
+          onReveal: () => {
+            if (img) {
+              window.gsap.to(img, {
+                scale: 1,
+                duration: 1.35,
+                ease: 'power2.out',
+                overwrite: 'auto'
+              });
+            }
           }
         }
       );
-      if (img) {
-        window.gsap.fromTo(
-          img,
-          { scale: 1.09 },
-          {
-            scale: 1,
-            duration: 1.45,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: wrap,
-              start: 'top 86%',
-              once: true
-            }
-          }
-        );
-      }
     });
 
     // 8. Live Scroll-Drawn Timeline Progress Line & Lighting Dots
@@ -391,9 +476,9 @@ window.SponsaliaScroll = (function () {
           ease: 'none',
           scrollTrigger: {
             trigger: timelineList,
-            start: 'top 74%',
+            start: 'top 76%',
             end: 'bottom 68%',
-            scrub: 0.55
+            scrub: true
           }
         }
       );
@@ -401,45 +486,37 @@ window.SponsaliaScroll = (function () {
       timelineList.querySelectorAll('.timeline-item').forEach((item) => {
         window.ScrollTrigger.create({
           trigger: item,
-          start: 'top 74%',
+          start: 'top 76%',
           onEnter: () => item.classList.add('is-lit'),
           onLeaveBack: () => item.classList.remove('is-lit')
         });
       });
     }
 
-    // 6-second safety-net fallback so no block ever remains stuck invisible
-    window.setTimeout(() => {
-      [...revealEls, ...foilEls, ...sketchEls, ...photoEls].forEach((el) => {
-        const computed = window.getComputedStyle(el);
-        if (parseFloat(computed.opacity) < 0.2) {
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-          el.style.clipPath = 'none';
-        }
-      });
-      if (triptychEl && !triptychEl.classList.contains('is-drawn')) {
-        const rect = triptychEl.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-          triptychEl.classList.add('is-drawn');
-        }
-      }
-    }, 6000);
+    // Ensure any elements above or inside viewport after init/refresh always reveal cleanly
+    window.ScrollTrigger.addEventListener('refresh', flushVisibleReveals);
+    flushVisibleReveals();
   }
 
   function initStickyHeaderAndProgress() {
     const header = document.getElementById('siteHeader');
     const hero = document.getElementById('hero');
     const progressBar = document.getElementById('scrollProgressBar');
+    let lastVisible = null;
+
+    function updateMetrics() {
+      cachedHeroHeight = hero ? hero.offsetHeight : 640;
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    }
 
     function updateOnScroll() {
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const heroH = hero ? hero.offsetHeight : 640;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      const scrollY = lenis ? lenis.scroll : (window.scrollY || window.pageYOffset || 0);
+      const visible = scrollY > cachedHeroHeight * 0.58;
+      const ratio = Math.min(1, Math.max(0, scrollY / cachedMaxScroll));
 
-      if (header) {
-        header.classList.toggle('is-visible', scrollY > heroH * 0.58);
+      if (header && visible !== lastVisible) {
+        lastVisible = visible;
+        header.classList.toggle('is-visible', visible);
       }
 
       if (progressBar) {
@@ -447,9 +524,28 @@ window.SponsaliaScroll = (function () {
       }
     }
 
-    window.addEventListener('scroll', updateOnScroll, { passive: true });
-    window.addEventListener('resize', updateOnScroll, { passive: true });
+    updateHeaderFn = updateOnScroll;
+    updateMetrics();
     updateOnScroll();
+
+    if (!lenis) {
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+    }
+    window.addEventListener(
+      'resize',
+      () => {
+        updateMetrics();
+        updateOnScroll();
+      },
+      { passive: true }
+    );
+
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.addEventListener('refresh', () => {
+        updateMetrics();
+        updateOnScroll();
+      });
+    }
   }
 
   function bindAnchorLinks() {
@@ -466,9 +562,19 @@ window.SponsaliaScroll = (function () {
   }
 
   function refresh() {
+    if (lenis && typeof lenis.resize === 'function') {
+      lenis.resize();
+    }
     if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
       window.ScrollTrigger.refresh();
     }
+  }
+
+  function unlock() {
+    if (lenis && typeof lenis.start === 'function') {
+      lenis.start();
+    }
+    refresh();
   }
 
   function init() {
@@ -479,5 +585,5 @@ window.SponsaliaScroll = (function () {
     bindAnchorLinks();
   }
 
-  return { init, revealHero, refresh, scrollToTarget };
+  return { init, unlock, revealHero, refresh, scrollToTarget };
 })();

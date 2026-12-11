@@ -58,7 +58,7 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-desktop);
 }
@@ -71,9 +71,7 @@ body {
   background-image:
     radial-gradient(circle at 14% 16%, rgba(250, 246, 242, 0.85), transparent 44%),
     radial-gradient(circle at 86% 22%, rgba(85, 97, 123, 0.11), transparent 46%),
-    radial-gradient(circle at 82% 84%, rgba(203, 185, 155, 0.14), transparent 48%),
-    var(--paper-noise);
-  background-attachment: fixed;
+    radial-gradient(circle at 82% 84%, rgba(203, 185, 155, 0.14), transparent 48%);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -109,7 +107,7 @@ body {
 
 body.is-locked {
   overflow: hidden;
-  height: 100svh;
+  overscroll-behavior: none;
 }
 
 img,
@@ -177,6 +175,7 @@ a {
   position: relative;
   padding: 68px var(--pad-x) 70px;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .paper-section[id] {
@@ -740,11 +739,9 @@ a {
   transform: translate(-50%, 0);
 }
 
-/* Reveal GPU hints */
-[data-reveal],
-[data-foil-reveal],
-[data-photo-reveal] {
-  will-change: transform, opacity;
+/* Reveal elements stay light on GPU memory until GSAP animates them */
+.section-watermark {
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

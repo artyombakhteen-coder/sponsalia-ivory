@@ -211,7 +211,7 @@ window.SponsaliaInteractions = (function () {
 
   // 3. Story Polaroid Swiper + Chapter Sync + GLightbox
   function initGallery() {
-    const chapterEl = document.getElementById('storyChapterNote');
+    const chapterEl = document.getElementById('storyChapterInner') || document.getElementById('storyChapterNote');
     const chapters = cfg.storyChapters || [];
 
     function updateChapter(index) {

@@ -302,9 +302,11 @@
       </div>
 
       <!-- Optional Personalized Calligraphic Guest Insert (revealed when ?guest= is present) -->
-      <div id="invitePersonalCard" class="invite-personal" hidden data-reveal>
-        <span class="invite-personal__tag">Именное приглашение</span>
-        <p id="invitePersonalName" class="invite-personal__name"></p>
+      <div id="invitePersonalCard" class="invite-personal-wrap" hidden data-reveal>
+        <div class="invite-personal">
+          <span class="invite-personal__tag">Именное приглашение</span>
+          <p id="invitePersonalName" class="invite-personal__name"></p>
+        </div>
       </div>
 
       <div class="invite-copy" data-reveal>
@@ -452,7 +454,9 @@
       </div>
 
       <p id="storyChapterNote" class="story-chapter" aria-live="polite" data-reveal>
-        <strong>Глава I · Май 2023:</strong> случайная прогулка под дождём, подарившая долгие разговоры до рассвета.
+        <span id="storyChapterInner" class="story-chapter__inner">
+          <strong>Глава I · Май 2023:</strong> случайная прогулка под дождём, подарившая долгие разговоры до рассвета.
+        </span>
       </p>
 
       <blockquote class="story-quote" data-reveal>
@@ -471,14 +475,15 @@
     <section id="timing" class="paper-section paper-section--slate" aria-labelledby="timingHeading">
       <div class="section-watermark" data-watermark-parallax aria-hidden="true">16 : 00</div>
 
+      <img
+        class="section-sketch section-sketch--olive section-sketch--on-dark"
+        src="./assets/olive-sketch.png"
+        alt=""
+        aria-hidden="true"
+        data-sketch-reveal
+      >
+
       <div class="section-header" data-reveal>
-        <img
-          class="section-sketch section-sketch--olive section-sketch--on-dark"
-          src="./assets/olive-sketch.png"
-          alt=""
-          aria-hidden="true"
-          data-sketch-reveal
-        >
         <span class="eyebrow">19 июня 2027</span>
         <h2 id="timingHeading" class="section-title">Программа <em>дня</em></h2>
         <p class="section-lead">
@@ -550,18 +555,19 @@
 
     <!-- 6. Location & Interactive Map (Arch Villa Photo + Postmark Stamp) -->
     <section id="location" class="paper-section paper-section--blush" aria-labelledby="locationHeading">
+      <img
+        class="doves-garland"
+        src="./assets/doves-garland.png"
+        alt="Голубки с цветочной гирляндой"
+        data-sketch-reveal
+      >
+
       <div class="section-header" data-reveal>
-        <img
-          class="doves-garland"
-          src="./assets/doves-garland.png"
-          alt="Голубки с цветочной гирляндой"
-          data-sketch-reveal
-        >
         <span class="eyebrow">Место проведения</span>
         <h2 id="locationHeading" class="section-title">Локация <em>и карта</em></h2>
       </div>
 
-      <div class="location-postcard" data-reveal>
+      <div class="location-postcard">
         <div class="venue-arch-wrap">
           <div class="venue-arch" data-photo-reveal>
             <img src="./assets/venue.jpg" alt="Вилла Бельведер на берегу реки с кипарисами и садом">
@@ -575,37 +581,39 @@
           </div>
         </div>
 
-        <h3 class="venue-name">Вилла «Бельведер»</h3>
-        <p class="venue-address">Подмосковье, Набережная реки, д. 12</p>
+        <div data-reveal>
+          <h3 class="venue-name">Вилла «Бельведер»</h3>
+          <p class="venue-address">Подмосковье, Набережная реки, д. 12</p>
 
-        <div class="venue-stages">
-          <div class="venue-stage">
-            <span class="venue-stage__label">Церемония</span>
-            <span class="venue-stage__time">16:00</span>
-            <span class="venue-stage__place">Терраса у воды</span>
+          <div class="venue-stages">
+            <div class="venue-stage">
+              <span class="venue-stage__label">Церемония</span>
+              <span class="venue-stage__time">16:00</span>
+              <span class="venue-stage__place">Терраса у воды</span>
+            </div>
+            <div class="venue-stage">
+              <span class="venue-stage__label">Ужин</span>
+              <span class="venue-stage__time">18:30</span>
+              <span class="venue-stage__place">Зал «Бельведер»</span>
+            </div>
           </div>
-          <div class="venue-stage">
-            <span class="venue-stage__label">Ужин</span>
-            <span class="venue-stage__time">18:30</span>
-            <span class="venue-stage__place">Зал «Бельведер»</span>
-          </div>
-        </div>
 
-        <div class="venue-actions">
-          <button id="copyAddressBtn" class="btn btn--outline" type="button">
-            <i data-lucide="copy" aria-hidden="true"></i>
-            <span>Скопировать адрес</span>
-          </button>
-          <button
-            id="toggleMapBtn"
-            class="btn btn--primary"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mapDrawer"
-          >
-            <i data-lucide="map-pin" aria-hidden="true"></i>
-            <span>Открыть на карте</span>
-          </button>
+          <div class="venue-actions">
+            <button id="copyAddressBtn" class="btn btn--outline" type="button">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Скопировать адрес</span>
+            </button>
+            <button
+              id="toggleMapBtn"
+              class="btn btn--primary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mapDrawer"
+            >
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Открыть на карте</span>
+            </button>
+          </div>
         </div>
 
         <div id="mapDrawer" class="map-drawer" role="region" aria-label="Интерактивная карта проезда">
@@ -634,7 +642,7 @@
           </div>
         </div>
 
-        <div class="travel-hints">
+        <div class="travel-hints" data-reveal>
           <div class="travel-hint">
             <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="car"></i></span>
             <span><strong>На автомобиле:</strong> 25 минут от МКАД по Новорижскому шоссе до въезда на Набережную.</span>
@@ -660,13 +668,14 @@
 
     <!-- 7. Dress Code — Tactile Silk/Linen Fabric Swatches + For Her / For Him Switcher -->
     <section id="dresscode" class="paper-section paper-section--cream" aria-labelledby="dresscodeHeading">
+      <img
+        class="section-sketch section-sketch--couple"
+        src="./assets/couple-sketch.png"
+        alt="Гравюрный эскиз жениха и невесты"
+        data-sketch-reveal
+      >
+
       <div class="section-header" data-reveal>
-        <img
-          class="section-sketch section-sketch--couple"
-          src="./assets/couple-sketch.png"
-          alt="Гравюрный эскиз жениха и невесты"
-          data-sketch-reveal
-        >
         <span class="eyebrow">Эстетика вечера</span>
         <h2 id="dresscodeHeading" class="section-title">Дресс-код</h2>
       </div>
