@@ -90,7 +90,7 @@
 }
 
 .calendar-day {
-  height: 36px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -104,33 +104,68 @@
   pointer-events: none;
 }
 
+/* Wedding Day — Fine-Line Hand-Drawn Contour Heart */
 .calendar-day--wedding {
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
-  color: var(--text-light);
+  color: var(--accent);
   z-index: 1;
 }
 
-.calendar-day--wedding::before {
-  content: '';
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 4px 14px rgba(85, 97, 123, 0.32);
-  z-index: -1;
+.calendar-day__num {
+  position: relative;
+  z-index: 2;
+  transform: translateY(-1px);
 }
 
-.calendar-day--wedding::after {
-  content: '';
+.calendar-heart {
   position: absolute;
-  width: 42px;
+  top: 50%;
+  left: 50%;
+  width: 44px;
   height: 42px;
-  border-radius: 50%;
-  border: 1px dashed rgba(85, 97, 123, 0.45);
-  z-index: -2;
+  transform: translate(-50%, -48%);
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.calendar-heart__fill {
+  fill: rgba(85, 97, 123, 0.08);
+  opacity: 0;
+  transition: opacity 0.7s ease 0.55s;
+}
+
+.calendar-heart__path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calendar-day--wedding.is-drawn .calendar-heart__path {
+  stroke-dashoffset: 0;
+}
+
+.calendar-day--wedding.is-drawn .calendar-heart__fill {
+  opacity: 1;
+}
+
+.calendar-day--wedding.is-drawn .calendar-heart {
+  animation: heartSoftBeat 3.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes heartSoftBeat {
+  0%, 100% { transform: translate(-50%, -48%) scale(1); }
+  14% { transform: translate(-50%, -48%) scale(1.07); }
+  28% { transform: translate(-50%, -48%) scale(1); }
+  42% { transform: translate(-50%, -48%) scale(1.04); }
+  58% { transform: translate(-50%, -48%) scale(1); }
 }
 
 .calendar-card__caption {
@@ -147,25 +182,15 @@
 
 /* Countdown — 4 Individual Crisp White Cards */
 .countdown-block {
-  margin-top: 38px;
+  margin-top: 36px;
   text-align: center;
-}
-
-.countdown-block__en {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 4px;
 }
 
 .countdown-block__ru {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 26px;
+  font-size: 28px;
+  font-weight: 400;
   color: var(--text-main);
   margin-bottom: 18px;
 }
@@ -177,15 +202,26 @@
 }
 
 .countdown-card {
+  position: relative;
   background-color: var(--surface-white);
   border: 1px solid var(--accent-line);
   border-radius: 12px;
   padding: 16px 6px 14px;
-  box-shadow: 0 8px 20px rgba(85, 97, 123, 0.06);
+  box-shadow: 0 10px 24px rgba(85, 97, 123, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.countdown-card::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 9px;
+  border: 1px dashed rgba(85, 97, 123, 0.12);
+  pointer-events: none;
 }
 
 .countdown-card__val {
@@ -194,6 +230,12 @@
   font-weight: 500;
   line-height: 1;
   color: var(--accent);
+  transition: transform 0.28s var(--ease-out), opacity 0.28s ease;
+}
+
+.countdown-card__val.is-tick {
+  transform: translateY(-2px);
+  opacity: 0.72;
 }
 
 .countdown-card__unit {
@@ -227,7 +269,17 @@
 
 .story-swiper {
   width: 100%;
-  padding-bottom: 36px;
+  padding: 8px 0 40px;
+  overflow: visible;
+}
+
+.story-swiper .swiper-slide {
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  opacity: 0.62;
+}
+
+.story-swiper .swiper-slide-active {
+  opacity: 1;
 }
 
 .story-frame {
@@ -235,7 +287,13 @@
   background-color: var(--surface-white);
   border: 1px solid var(--accent-line);
   border-radius: 14px;
-  box-shadow: 0 12px 28px rgba(58, 56, 60, 0.08);
+  box-shadow: 0 14px 34px rgba(58, 56, 60, 0.09);
+  transition: box-shadow 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+
+.story-swiper .swiper-slide-active .story-frame {
+  box-shadow: 0 20px 44px rgba(85, 97, 123, 0.16);
+  border-color: var(--accent-line-strong);
 }
 
 .story-frame__inner {
@@ -325,23 +383,37 @@
 
 .timeline {
   position: relative;
-  margin-top: 26px;
-  padding-left: 28px;
+  margin-top: 28px;
+  padding-left: 30px;
 }
 
-.timeline::before {
-  content: '';
+/* Dual-layer Scroll-Drawn Timeline Thread */
+.timeline__track {
   position: absolute;
-  top: 10px;
-  bottom: 14px;
+  top: 12px;
+  bottom: 18px;
   left: 8px;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--accent-line-strong) 12%, var(--accent-line-strong) 88%, transparent);
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(85, 97, 123, 0.24) 0 4px,
+    transparent 4px 8px
+  );
+  pointer-events: none;
+}
+
+.timeline__progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent) 0%, #6B7996 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
 }
 
 .timeline-item {
   position: relative;
-  padding-bottom: 30px;
+  padding-bottom: 32px;
 }
 
 .timeline-item:last-child {
@@ -350,44 +422,38 @@
 
 .timeline-item__dot {
   position: absolute;
-  left: -24px;
+  left: -26px;
   top: 7px;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
+  background-color: var(--bg-cream);
+  border: 2px solid rgba(85, 97, 123, 0.45);
+  box-shadow: 0 0 0 4px var(--bg-cream);
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
+    box-shadow 0.45s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.timeline-item.is-lit .timeline-item__dot {
   background-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--bg-cream), 0 0 0 5px var(--accent-line);
+  border-color: var(--accent);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px var(--bg-cream), 0 0 0 7px rgba(85, 97, 123, 0.2);
 }
 
 .timeline-item__head {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
+  align-items: baseline;
+  margin-bottom: 5px;
 }
 
 .timeline-item__time {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 500;
   line-height: 1;
+  letter-spacing: 0.02em;
   color: var(--accent);
-}
-
-.timeline-item__icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.timeline-item__icon svg {
-  width: 13px;
-  height: 13px;
 }
 
 .timeline-item__title {
@@ -661,14 +727,23 @@
 }
 
 .swatch-caption {
-  min-height: 54px;
+  min-height: 58px;
   max-width: 320px;
   margin: 0 auto 22px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-radius: 12px;
   background-color: var(--surface-white);
   border: 1px solid var(--accent-line);
+  border-top: 3px solid var(--swatch-tint, var(--accent));
+  box-shadow: 0 10px 24px rgba(85, 97, 123, 0.06);
   text-align: center;
+  transition: border-top-color 0.38s var(--ease-out);
+}
+
+.swatch-caption.is-switching .swatch-caption__name,
+.swatch-caption.is-switching .swatch-caption__note {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 .swatch-caption__name {
@@ -678,6 +753,7 @@
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out);
 }
 
 .swatch-caption__note {
@@ -685,6 +761,7 @@
   margin-top: 2px;
   font-size: 12.5px;
   color: var(--text-muted);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out);
 }
 
 .dresscode-note {
@@ -700,20 +777,31 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Details, Gifts (IBAN-style Reveal) & FAQ Accordion + Organizer Card
+   8. Details, Gifts & FAQ Accordion + Organizer Card
    -------------------------------------------------------------------------- */
 .gifts-card {
+  position: relative;
   background-color: var(--bg-cream);
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-md);
-  padding: 24px 20px;
+  padding: 26px 22px 24px;
   text-align: center;
   margin-bottom: 30px;
+  box-shadow: 0 12px 30px rgba(85, 97, 123, 0.05);
+}
+
+.gifts-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(85, 97, 123, 0.16);
+  border-radius: 10px;
+  pointer-events: none;
 }
 
 .gifts-card__icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   margin: 0 auto 12px;
   border-radius: 50%;
   background-color: var(--accent-soft);
@@ -730,7 +818,7 @@
 
 .gifts-card__title {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 500;
   color: var(--text-main);
   margin-bottom: 10px;
@@ -740,57 +828,14 @@
   font-size: 14px;
   font-weight: 300;
   color: var(--text-muted);
-  line-height: 1.68;
-  margin-bottom: 18px;
+  line-height: 1.72;
 }
 
-.gifts-drawer {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.38s var(--ease-out);
-}
-
-.gifts-drawer.is-open {
-  grid-template-rows: 1fr;
-  margin-top: 16px;
-}
-
-.gifts-drawer__content {
-  overflow: hidden;
-}
-
-.gifts-details-box {
-  background-color: var(--surface-white);
-  border: 1px dashed var(--accent-line-strong);
-  border-radius: 10px;
-  padding: 16px 14px;
-}
-
-.gifts-details-box__label {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.gifts-details-box__value {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.gifts-details-box__holder {
-  display: block;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 14px;
+.gifts-card__ornament {
+  width: 64px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--accent-line-strong), transparent);
 }
 
 /* FAQ Accordion */
@@ -1162,16 +1207,17 @@
    10. Finale Footer
    -------------------------------------------------------------------------- */
 .finale {
-  padding: 58px var(--pad-x) 118px;
+  padding: 58px var(--pad-x) 76px;
   text-align: center;
   background-color: var(--bg-blush);
   position: relative;
 }
 
 .finale__monogram {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 18px;
+  position: relative;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 20px;
   border-radius: 50%;
   border: 1px solid var(--accent-line-strong);
   background-color: var(--bg-cream);
@@ -1182,7 +1228,30 @@
   font-style: italic;
   font-size: 25px;
   color: var(--accent);
-  box-shadow: 0 8px 24px rgba(85, 97, 123, 0.1);
+  box-shadow: 0 10px 26px rgba(85, 97, 123, 0.12);
+}
+
+.finale__monogram::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 97, 123, 0.3);
+  animation: crestOrbit 32s linear infinite reverse;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day--wedding.is-drawn .calendar-heart,
+  .finale__monogram::after {
+    animation: none;
+  }
+  .calendar-heart__path {
+    stroke-dashoffset: 0;
+  }
+  .calendar-heart__fill {
+    opacity: 1;
+  }
 }
 
 .finale__subtitle {

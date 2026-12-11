@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Sponsalia Ivory — Opening Preloader with 4 Embossed Shutters & Satin Bow
+   Sponsalia Ivory — Couture 3D Folio Opening Preloader
+   Seamless single-sheet embossed cotton paper split into 2 synchronized 3D doors
    GPU-only transforms & opacity (zero blur/backdrop-filter during transition)
    ========================================================================== */
 
@@ -24,104 +25,193 @@
   pointer-events: none;
 }
 
-/* Four Embossed Paper Shutters */
-.shutter-layer {
+/* 3D Perspective Stage for Folio Doors */
+.shutter-stage {
   position: absolute;
   inset: 0;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
   pointer-events: none;
 }
 
+/* Left & Right French-door folio panels — aligned pixel-for-pixel from one sheet */
 .shutter {
   position: absolute;
-  background-color: #EFEAE2;
-  background-image: url('../assets/embossed-panel.png');
-  background-size: cover;
-  background-repeat: no-repeat;
-  will-change: transform, opacity;
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
-}
-
-/* Top & Bottom flaps sit slightly behind Left & Right doors */
-.shutter--top {
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 36%;
-  background-position: center top;
-  border-bottom: 1px solid rgba(155, 140, 124, 0.35);
-  box-shadow: 0 8px 24px rgba(58, 56, 60, 0.08);
-  z-index: 2;
-}
-
-.shutter--bottom {
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 36%;
-  background-position: center bottom;
-  border-top: 1px solid rgba(155, 140, 124, 0.35);
-  box-shadow: 0 -8px 24px rgba(58, 56, 60, 0.08);
-  z-index: 2;
-}
-
-/* Left & Right primary shutters meeting at the vertical center seam */
-.shutter--left {
-  top: 0;
-  left: 0;
-  width: 50.4%;
+  width: 50.2%;
   height: 100%;
-  background-position: left center;
-  border-right: 1px solid rgba(155, 140, 124, 0.32);
-  box-shadow: 6px 0 22px rgba(58, 56, 60, 0.09);
-  z-index: 3;
+  overflow: hidden;
+  background-color: #EFEAE2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.shutter--left {
+  left: 0;
+  transform-origin: left center;
 }
 
 .shutter--right {
-  top: 0;
   right: 0;
-  width: 50.4%;
-  height: 100%;
-  background-position: right center;
-  border-left: 1px solid rgba(155, 140, 124, 0.25);
-  box-shadow: -6px 0 22px rgba(58, 56, 60, 0.09);
-  z-index: 3;
+  transform-origin: right center;
 }
 
-/* Soft ivory veil on shutters so calligraphy & bow pop with crisp contrast */
-.shutter::after {
-  content: '';
+/* Single unified embossed artwork spans 200% across both halves seamlessly */
+.shutter__art {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  background-color: #EFEAE2;
+  background-image: url('../assets/embossed-panel.png');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.shutter--left .shutter__art {
+  left: 0;
+}
+
+.shutter--right .shutter__art {
+  left: -100%;
+}
+
+/* Soft ivory luminosity veil so typography & bow read crisply with zero seam */
+.shutter__veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(250, 246, 242, 0.42), rgba(242, 234, 230, 0.18));
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    rgba(250, 246, 242, 0.48) 0%,
+    rgba(246, 240, 234, 0.24) 68%,
+    rgba(235, 226, 217, 0.18) 100%
+  );
+  pointer-events: none;
 }
 
-/* Subtle horizontal satin ribbon band behind the bow */
-.preloader__ribbon-h {
+/* Subtle moving silk light reflection across the closed card */
+.shutter__sheen {
   position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 22px;
-  transform: translateY(-50%);
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(255, 252, 246, 0.08) 54%,
+    transparent 68%
+  );
+  transform: translateX(-115%);
+  animation: paperSheen 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes paperSheen {
+  0%, 58% { transform: translateX(-115%); opacity: 0; }
+  70% { opacity: 1; }
+  92% { transform: translateX(115%); opacity: 0.7; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+/* Realistic folio fold shadow that intensifies ONLY while doors swing open */
+.shutter__shadow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shutter--left .shutter__shadow {
+  background: linear-gradient(90deg, rgba(58, 56, 60, 0.04) 0%, rgba(58, 56, 60, 0.28) 100%);
+}
+
+.shutter--right .shutter__shadow {
+  background: linear-gradient(270deg, rgba(58, 56, 60, 0.04) 0%, rgba(58, 56, 60, 0.28) 100%);
+}
+
+/* Delicate vertical paper crease at exact center (barely perceptible) */
+.preloader__crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
   background: linear-gradient(
     180deg,
-    rgba(235, 227, 214, 0.85) 0%,
-    rgba(252, 249, 244, 0.96) 45%,
-    rgba(227, 217, 202, 0.88) 100%
+    transparent 12%,
+    rgba(148, 134, 118, 0.1) 34%,
+    rgba(148, 134, 118, 0.16) 50%,
+    rgba(148, 134, 118, 0.1) 66%,
+    transparent 88%
   );
-  border-top: 1px solid rgba(185, 172, 154, 0.35);
-  border-bottom: 1px solid rgba(185, 172, 154, 0.35);
-  box-shadow: 0 4px 14px rgba(58, 56, 60, 0.08);
-  z-index: 4;
-  transition: opacity 0.45s ease, transform 0.65s var(--ease-out);
+  z-index: 3;
+  pointer-events: none;
 }
 
-/* Preloader Interactive Foreground */
+/* Split Horizontal Satin Ribbon Bands (retract outward when bow unties) */
+.preloader__ribbon {
+  position: absolute;
+  top: 50%;
+  width: 50.4%;
+  height: 22px;
+  margin-top: -11px;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 224, 210, 0.86) 0%,
+    rgba(253, 250, 245, 0.97) 44%,
+    rgba(242, 235, 224, 0.92) 72%,
+    rgba(222, 211, 196, 0.88) 100%
+  );
+  border-top: 1px solid rgba(185, 172, 154, 0.34);
+  border-bottom: 1px solid rgba(175, 160, 142, 0.36);
+  box-shadow: 0 5px 16px rgba(58, 56, 60, 0.09);
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.preloader__ribbon--left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.preloader__ribbon--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Golden-Ivory Sparkle Burst Container behind the Bow */
+.preloader__sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.preloader__spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF9 0%, #DFCFAF 55%, rgba(223, 207, 175, 0) 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Preloader Interactive Foreground — framed cleanly inside the embossed border */
 .preloader__content {
   position: relative;
-  z-index: 5;
+  z-index: 7;
   height: 100%;
-  padding: 56px 28px 46px;
+  padding: 86px 36px 76px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -134,14 +224,14 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  transition: opacity 0.5s ease, transform 0.7s var(--ease-out);
+  will-change: transform, opacity;
 }
 
 .preloader__kicker {
   font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -150,40 +240,56 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 40px;
-  line-height: 1.08;
+  font-size: 42px;
+  line-height: 1.06;
   color: var(--text-main);
-  text-shadow: 0 2px 14px rgba(250, 246, 242, 0.9);
+  text-shadow: 0 2px 16px rgba(250, 246, 242, 0.92);
 }
 
 .preloader__date {
   font-family: var(--font-sans);
   font-size: 11.5px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: var(--text-muted);
 }
 
-/* Center Satin Bow Button */
+/* Center Satin Bow Button + Soft Luminous Halo */
 .preloader__bow-btn {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 230px;
-  height: 230px;
+  width: 232px;
+  height: 232px;
   border-radius: 50%;
   padding: 0;
   will-change: transform, opacity;
-  transition: transform 0.75s var(--ease-out), opacity 0.55s ease;
+}
+
+.preloader__bow-btn::before {
+  content: '';
+  position: absolute;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 97, 123, 0.22);
+  opacity: 0.65;
+  animation: bowHalo 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bowHalo {
+  0%, 100% { transform: scale(0.95); opacity: 0.35; }
+  50% { transform: scale(1.06); opacity: 0.72; }
 }
 
 .preloader__bow-img {
-  width: 210px;
+  width: 214px;
   height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 10px 18px rgba(58, 56, 60, 0.14));
-  animation: bowFloat 4.2s ease-in-out infinite;
+  animation: bowFloat 4.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes bowFloat {
@@ -197,7 +303,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  transition: opacity 0.45s ease, transform 0.65s var(--ease-out);
+  will-change: transform, opacity;
 }
 
 .preloader__guest {
@@ -209,20 +315,40 @@
 }
 
 .preloader__hint {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 20px;
+  padding: 10px 22px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-line-strong);
-  background: rgba(250, 246, 242, 0.86);
+  background: rgba(250, 246, 242, 0.9);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  animation: hintPulse 2.8s ease-in-out infinite;
+  box-shadow: 0 8px 22px rgba(85, 97, 123, 0.1);
+  animation: hintPulse 3.2s ease-in-out infinite;
+}
+
+.preloader__hint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-20deg);
+  animation: hintShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes hintShimmer {
+  0%, 62% { left: -120%; }
+  100% { left: 160%; }
 }
 
 .preloader__hint svg {
@@ -245,67 +371,48 @@
 }
 
 @keyframes hintPulse {
-  0%, 100% { transform: translateY(0); opacity: 0.92; }
-  50% { transform: translateY(-2px); opacity: 1; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
 }
 
-/* ==========================================================================
-   Opening Animation Sequence (.is-opening)
-   ========================================================================== */
+/* Opening State Safety */
 .preloader.is-opening {
   pointer-events: none;
 }
 
-.preloader.is-opening .preloader__bow-btn {
-  transform: translateY(34px) scale(0.9);
-  opacity: 0;
-}
-
-.preloader.is-opening .preloader__bow-img {
+.preloader.is-opening .preloader__bow-img,
+.preloader.is-opening .preloader__bow-btn::before,
+.preloader.is-opening .shutter__sheen,
+.preloader.is-opening .preloader__hint,
+.preloader.is-opening .preloader__hint::after {
   animation: none;
 }
 
-.preloader.is-opening .preloader__ribbon-h {
+/* CSS fallback if GSAP is unavailable */
+.preloader.is-opening--fallback .preloader__bow-btn {
+  transition: transform 0.6s ease, opacity 0.5s ease;
+  transform: translateY(24px) scale(0.88);
   opacity: 0;
-  transform: translateY(-50%) scaleX(1.06);
 }
 
-.preloader.is-opening .preloader__top {
+.preloader.is-opening--fallback .shutter--left {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease 0.4s;
+  transform: rotateY(-88deg) translateX(-12%);
   opacity: 0;
-  transform: translateY(-24px);
 }
 
-.preloader.is-opening .preloader__bottom {
+.preloader.is-opening--fallback .shutter--right {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease 0.4s;
+  transform: rotateY(88deg) translateX(12%);
   opacity: 0;
-  transform: translateY(24px);
-}
-
-.preloader.is-opening .shutter--left {
-  transform: translateX(-104%);
-  transition-delay: 0.12s;
-}
-
-.preloader.is-opening .shutter--right {
-  transform: translateX(104%);
-  transition-delay: 0.12s;
-}
-
-.preloader.is-opening .shutter--top {
-  transform: translateY(-104%);
-  transition-delay: 0.22s;
-}
-
-.preloader.is-opening .shutter--bottom {
-  transform: translateY(104%);
-  transition-delay: 0.22s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .preloader__bow-img,
-  .preloader__hint {
+  .preloader__bow-btn::before,
+  .preloader__hint,
+  .preloader__hint::after,
+  .shutter__sheen {
     animation: none;
-  }
-  .shutter {
-    transition-duration: 0.35s;
   }
 }

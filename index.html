@@ -26,17 +26,34 @@
 </head>
 <body class="is-locked">
 
+  <!-- Silk Reading Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress__bar"></div>
+  </div>
+
   <!-- ======================================================================
-       1. Opening Scene — 4 Embossed Cream Shutters & Ivory Satin Bow
+       1. Opening Scene — Seamless 3D Embossed Folio Doors & Ivory Satin Bow
        ====================================================================== -->
   <div id="preloader" class="preloader" role="dialog" aria-modal="true" aria-label="Открыть свадебное приглашение">
-    <div class="shutter-layer" aria-hidden="true">
-      <div class="shutter shutter--top"></div>
-      <div class="shutter shutter--bottom"></div>
-      <div class="shutter shutter--left"></div>
-      <div class="shutter shutter--right"></div>
-      <div class="preloader__ribbon-h"></div>
+    <div class="shutter-stage" aria-hidden="true">
+      <div class="shutter shutter--left">
+        <div class="shutter__art"></div>
+        <div class="shutter__veil"></div>
+        <div class="shutter__sheen"></div>
+        <div class="shutter__shadow"></div>
+      </div>
+      <div class="shutter shutter--right">
+        <div class="shutter__art"></div>
+        <div class="shutter__veil"></div>
+        <div class="shutter__sheen"></div>
+        <div class="shutter__shadow"></div>
+      </div>
+      <div class="preloader__crease"></div>
+      <div class="preloader__ribbon preloader__ribbon--left"></div>
+      <div class="preloader__ribbon preloader__ribbon--right"></div>
     </div>
+
+    <div id="preloaderSparks" class="preloader__sparks" aria-hidden="true"></div>
 
     <div class="preloader__content">
       <div class="preloader__top">
@@ -82,16 +99,32 @@
       <span class="site-header__monogram">М&amp;С</span>
     </a>
     <span class="site-header__date">19 · 06 · 2027</span>
-    <button
-      id="menuOpenBtn"
-      class="site-header__menu-btn"
-      type="button"
-      aria-label="Открыть меню разделов"
-      aria-expanded="false"
-      aria-controls="navDrawer"
-    >
-      <i data-lucide="menu" aria-hidden="true"></i>
-    </button>
+    <div class="site-header__actions">
+      <button
+        id="headerAudioBtn"
+        class="site-header__audio-btn"
+        type="button"
+        data-audio-toggle
+        aria-pressed="false"
+        aria-label="Включить музыку"
+      >
+        <span class="audio-eq" aria-hidden="true">
+          <span class="audio-eq__bar"></span>
+          <span class="audio-eq__bar"></span>
+          <span class="audio-eq__bar"></span>
+        </span>
+      </button>
+      <button
+        id="menuOpenBtn"
+        class="site-header__menu-btn"
+        type="button"
+        aria-label="Открыть меню разделов"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+      >
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>
 
   <!-- Overlay Navigation Drawer -->
@@ -142,6 +175,9 @@
         </video>
         <div class="hero__scrim"></div>
       </div>
+
+      <!-- Subtle Drifting Golden-Cream Light Motes -->
+      <div id="heroMotes" class="hero__motes" aria-hidden="true"></div>
 
       <!-- Slowly Gliding Bird Silhouettes -->
       <div class="hero__birds" aria-hidden="true">
@@ -212,15 +248,38 @@
         <p class="hero__location" data-hero-stagger>Вилла «Бельведер» · Подмосковье</p>
       </div>
 
-      <div class="hero__bottom" data-hero-stagger>
-        <img
-          class="hero__doves"
-          src="./assets/doves-flying.png"
-          alt="Два белых голубка в небе"
-          width="210"
-          height="260"
-        >
-        <a href="#invitation" class="hero__scroll" aria-label="Перейти к приглашению">
+      <div class="hero__bottom">
+        <div class="hero__doves-stage">
+          <div id="heroDovesWrap" class="hero__doves-wrap">
+            <img
+              class="hero__doves"
+              src="./assets/doves-flying.png"
+              alt="Два белых голубка в небе"
+              width="204"
+              height="252"
+            >
+          </div>
+
+          <div id="heroMusicWrap" class="hero-music">
+            <button
+              id="heroMusicBtn"
+              class="hero-music__orb"
+              type="button"
+              data-audio-toggle
+              aria-pressed="false"
+              aria-label="Включить музыку"
+            >
+              <span class="audio-eq" aria-hidden="true">
+                <span class="audio-eq__bar"></span>
+                <span class="audio-eq__bar"></span>
+                <span class="audio-eq__bar"></span>
+              </span>
+            </button>
+            <span class="hero-music__label">Звук</span>
+          </div>
+        </div>
+
+        <a id="heroScrollCue" href="#invitation" class="hero__scroll" aria-label="Перейти к приглашению">
           <span>Листайте вниз</span>
           <span class="hero__scroll-line" aria-hidden="true"></span>
         </a>
@@ -270,7 +329,6 @@
       </div>
 
       <div class="countdown-block" data-reveal>
-        <span class="countdown-block__en">THE COUNTDOWN</span>
         <h3 class="countdown-block__ru">До нашей встречи</h3>
         <div class="countdown-grid" aria-live="off">
           <div class="countdown-card">
@@ -316,7 +374,7 @@
         src="./assets/ornament-divider.png"
         alt=""
         aria-hidden="true"
-        data-reveal
+        data-foil-reveal
       >
 
       <div id="storySwiper" class="swiper story-swiper" data-reveal>
@@ -397,6 +455,7 @@
           src="./assets/olive-sketch.png"
           alt=""
           aria-hidden="true"
+          data-sketch-reveal
         >
         <span class="eyebrow">19 июня 2027</span>
         <h2 id="timingHeading" class="section-title">Программа <em>дня</em></h2>
@@ -405,14 +464,15 @@
         </p>
       </div>
 
-      <div class="timeline">
+      <div id="timelineList" class="timeline">
+        <div class="timeline__track" aria-hidden="true">
+          <div id="timelineProgress" class="timeline__progress"></div>
+        </div>
+
         <article class="timeline-item" data-reveal>
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">15:30</span>
-            <span class="timeline-item__icon" aria-hidden="true">
-              <i data-lucide="wine"></i>
-            </span>
           </div>
           <h3 class="timeline-item__title">Сбор гостей</h3>
           <p class="timeline-item__desc">
@@ -424,9 +484,6 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">16:00</span>
-            <span class="timeline-item__icon" aria-hidden="true">
-              <i data-lucide="heart"></i>
-            </span>
           </div>
           <h3 class="timeline-item__title">Выездная церемония</h3>
           <p class="timeline-item__desc">
@@ -438,9 +495,6 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">18:30</span>
-            <span class="timeline-item__icon" aria-hidden="true">
-              <i data-lucide="utensils"></i>
-            </span>
           </div>
           <h3 class="timeline-item__title">Праздничный ужин</h3>
           <p class="timeline-item__desc">
@@ -452,9 +506,6 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">21:30</span>
-            <span class="timeline-item__icon" aria-hidden="true">
-              <i data-lucide="sparkles"></i>
-            </span>
           </div>
           <h3 class="timeline-item__title">Торт и танцы под звёздами</h3>
           <p class="timeline-item__desc">
@@ -478,6 +529,7 @@
           class="doves-garland"
           src="./assets/doves-garland.png"
           alt="Голубки с цветочной гирляндой"
+          data-sketch-reveal
         >
         <span class="eyebrow">Место проведения</span>
         <h2 id="locationHeading" class="section-title">Локация <em>и карта</em></h2>
@@ -485,7 +537,7 @@
 
       <div class="location-card" data-reveal>
         <div class="location-card__inner">
-          <div class="venue-photo">
+          <div class="venue-photo" data-photo-reveal>
             <img src="./assets/venue.jpg" alt="Вилла Бельведер на берегу реки с кипарисами и садом">
           </div>
 
@@ -580,6 +632,7 @@
           class="section-sketch section-sketch--couple"
           src="./assets/couple-sketch.png"
           alt="Гравюрный эскиз жениха и невесты"
+          data-sketch-reveal
         >
         <span class="eyebrow">Эстетика вечера</span>
         <h2 id="dresscodeHeading" class="section-title">Дресс-код</h2>
@@ -616,7 +669,7 @@
         <h2 id="detailsHeading" class="section-title">Подарки <em>и вопросы</em></h2>
       </div>
 
-      <!-- Gifts / Instead of Flowers with Revealable Details -->
+      <!-- Gifts / Instead of Flowers -->
       <article class="gifts-card" data-reveal>
         <div class="gifts-card__icon" aria-hidden="true">
           <i data-lucide="gift"></i>
@@ -625,31 +678,7 @@
         <p class="gifts-card__text">
           Самый главный подарок для нас — ваше присутствие и тёплые объятия. Мы просим не дарить живые букеты, так как сразу после свадьбы улетаем в путешествие. Если вы захотите порадовать нас дополнительно, мы будем благодарны за вклад в наше свадебное путешествие.
         </p>
-
-        <button
-          id="toggleGiftsBtn"
-          class="btn btn--outline"
-          type="button"
-          aria-expanded="false"
-          aria-controls="giftsDrawer"
-        >
-          <i data-lucide="credit-card" aria-hidden="true"></i>
-          <span>Показать реквизиты</span>
-        </button>
-
-        <div id="giftsDrawer" class="gifts-drawer" role="region" aria-label="Реквизиты для поздравлений">
-          <div class="gifts-drawer__content">
-            <div class="gifts-details-box">
-              <span class="gifts-details-box__label">Перевод по СБП или номеру карты</span>
-              <span id="giftDetailsValue" class="gifts-details-box__value">+7 (916) 540-19-27 · Т-Банк</span>
-              <span class="gifts-details-box__holder">Получатель: Михаил А.</span>
-              <button id="copyGiftsBtn" class="btn btn--primary" type="button">
-                <i data-lucide="copy" aria-hidden="true"></i>
-                <span>Скопировать</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div class="gifts-card__ornament" aria-hidden="true"></div>
       </article>
 
       <!-- FAQ Accordion -->
@@ -843,45 +872,6 @@
     </footer>
 
   </main>
-
-  <!-- Floating Bottom Translucent Dock (Circular Music Equalizer on Left) -->
-  <nav id="floatingDock" class="floating-dock" aria-label="Быстрая навигация и музыка">
-    <button
-      id="dockMusicBtn"
-      class="dock-music"
-      type="button"
-      data-audio-toggle
-      aria-pressed="false"
-      aria-label="Включить музыку"
-    >
-      <span class="dock-eq" aria-hidden="true">
-        <span class="dock-eq__bar"></span>
-        <span class="dock-eq__bar"></span>
-        <span class="dock-eq__bar"></span>
-      </span>
-    </button>
-
-    <span class="dock-sep" aria-hidden="true"></span>
-
-    <div class="dock-nav">
-      <a class="dock-link is-active" href="#hero" data-section="hero">
-        <i data-lucide="home" aria-hidden="true"></i>
-        <span>Главная</span>
-      </a>
-      <a class="dock-link" href="#location" data-section="location">
-        <i data-lucide="map-pin" aria-hidden="true"></i>
-        <span>Локация</span>
-      </a>
-      <a class="dock-link" href="#details" data-section="details">
-        <i data-lucide="gift" aria-hidden="true"></i>
-        <span>Подарки</span>
-      </a>
-      <a class="dock-link" href="#rsvp" data-section="rsvp">
-        <i data-lucide="mail-check" aria-hidden="true"></i>
-        <span>RSVP</span>
-      </a>
-    </div>
-  </nav>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

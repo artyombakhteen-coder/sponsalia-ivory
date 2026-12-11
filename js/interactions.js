@@ -71,10 +71,18 @@ window.SponsaliaInteractions = (function () {
     for (let d = 1; d <= daysInMonth; d += 1) {
       const cell = document.createElement('span');
       cell.className = 'calendar-day';
-      cell.textContent = String(d);
       if (d === weddingDay) {
         cell.classList.add('calendar-day--wedding');
         cell.setAttribute('aria-label', `${d} июня ${year} — день нашей свадьбы`);
+        cell.innerHTML = `
+          <span class="calendar-day__num">${d}</span>
+          <svg class="calendar-heart" viewBox="0 0 46 44" aria-hidden="true">
+            <path class="calendar-heart__fill" d="M23 39.2 C18.5 35.1 5.5 26.8 5.2 15.8 C5 9.2 10.2 4.8 15.8 5.2 C19.5 5.5 21.8 7.8 23 10.6 C24.3 7.8 26.7 5.4 30.4 5.2 C36 4.9 41.2 9.4 40.8 16 C40.4 26.8 27.6 35.1 23 39.2 Z"/>
+            <path class="calendar-heart__path" d="M23 10.6 C21.8 7.8 19.5 5.5 15.8 5.2 C10.2 4.8 5 9.2 5.2 15.8 C5.5 26.8 18.5 35.1 23 39.2 C27.6 35.1 40.4 26.8 40.8 16 C41.2 9.4 36 4.9 30.4 5.2 C26.7 5.4 24.3 7.8 23 10.6 Z"/>
+          </svg>
+        `;
+      } else {
+        cell.textContent = String(d);
       }
       frag.appendChild(cell);
     }
@@ -107,6 +115,8 @@ window.SponsaliaInteractions = (function () {
 
     const targetMs = new Date((cfg.date && cfg.date.isoTarget) || '2027-06-19T16:00:00+03:00').getTime();
 
+    let lastSec = null;
+
     function tick() {
       const diff = Math.max(0, targetMs - Date.now());
       const days = Math.floor(diff / 86400000);
@@ -119,6 +129,12 @@ window.SponsaliaInteractions = (function () {
       elM.textContent = String(mins).padStart(2, '0');
       elS.textContent = String(secs).padStart(2, '0');
 
+      if (lastSec !== null && lastSec !== secs) {
+        elS.classList.add('is-tick');
+        window.setTimeout(() => elS.classList.remove('is-tick'), 260);
+      }
+      lastSec = secs;
+
       if (uD) uD.textContent = pluralize(days, ['День', 'Дня', 'Дней']);
       if (uH) uH.textContent = pluralize(hours, ['Час', 'Часа', 'Часов']);
       if (uM) uM.textContent = pluralize(mins, ['Минута', 'Минуты', 'Минут']);
@@ -129,14 +145,23 @@ window.SponsaliaInteractions = (function () {
     window.setInterval(tick, 1000);
   }
 
-  // 3. Story Swiper + GLightbox
+  // 3. Story Swiper (3D Coverflow Depth Effect) + GLightbox
   function initGallery() {
     if (typeof window.Swiper === 'function' && document.getElementById('storySwiper')) {
       new window.Swiper('#storySwiper', {
-        slidesPerView: 1.12,
-        spaceBetween: 14,
+        effect: 'coverflow',
+        slidesPerView: 1.18,
+        spaceBetween: 10,
         centeredSlides: true,
         grabCursor: true,
+        speed: 650,
+        coverflowEffect: {
+          rotate: 10,
+          stretch: 0,
+          depth: 110,
+          modifier: 1,
+          slideShadows: false
+        },
         pagination: {
           el: '#storySwiper .swiper-pagination',
           clickable: true
@@ -186,13 +211,18 @@ window.SponsaliaInteractions = (function () {
     }
   }
 
-  // 5. Interactive Dress-Code Swatches
+  // 5. Interactive Dress-Code Swatches with Smooth Tint Crossfade
   function initDressCode() {
     const row = document.getElementById('swatchRow');
+    const captionBox = document.querySelector('.swatch-caption');
     const nameEl = document.getElementById('swatchName');
     const noteEl = document.getElementById('swatchNote');
     const list = cfg.dressCode || [];
     if (!row || !list.length) return;
+
+    if (captionBox && list[0]) {
+      captionBox.style.setProperty('--swatch-tint', list[0].hex);
+    }
 
     row.innerHTML = '';
     list.forEach((item, idx) => {
@@ -210,38 +240,23 @@ window.SponsaliaInteractions = (function () {
         });
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
-        if (nameEl) nameEl.textContent = item.name;
-        if (noteEl) noteEl.textContent = item.note;
+
+        if (captionBox) {
+          captionBox.style.setProperty('--swatch-tint', item.hex);
+          captionBox.classList.add('is-switching');
+          window.setTimeout(() => {
+            if (nameEl) nameEl.textContent = item.name;
+            if (noteEl) noteEl.textContent = item.note;
+            captionBox.classList.remove('is-switching');
+          }, 150);
+        } else {
+          if (nameEl) nameEl.textContent = item.name;
+          if (noteEl) noteEl.textContent = item.note;
+        }
       });
 
       row.appendChild(btn);
     });
-  }
-
-  // 6. Gifts Reveal & Copy (SHOW IBAN / COPY pattern)
-  function initGifts() {
-    const toggleBtn = document.getElementById('toggleGiftsBtn');
-    const drawer = document.getElementById('giftsDrawer');
-    const copyBtn = document.getElementById('copyGiftsBtn');
-
-    if (toggleBtn && drawer) {
-      toggleBtn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('is-open');
-        toggleBtn.setAttribute('aria-expanded', String(open));
-        const span = toggleBtn.querySelector('span');
-        if (span) span.textContent = open ? 'Скрыть реквизиты' : 'Показать реквизиты';
-        window.setTimeout(() => {
-          if (window.SponsaliaScroll) window.SponsaliaScroll.refresh();
-        }, 400);
-      });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        const val = (cfg.gifts && cfg.gifts.copyValue) || '+7 (916) 540-19-27';
-        copyToClipboard(val, 'Реквизиты скопированы');
-      });
-    }
   }
 
   // 7. FAQ Accordion (+ / −)
@@ -337,7 +352,7 @@ window.SponsaliaInteractions = (function () {
     });
     updateExtrasVisibility();
 
-    function showSuccess(data) {
+    function showSuccess(data, animate) {
       form.style.display = 'none';
       successBox.classList.add('is-visible');
 
@@ -345,6 +360,22 @@ window.SponsaliaInteractions = (function () {
       if (data.plusOne) parts.push(`Спутник: ${data.plusOne}.`);
       if (data.drinks && data.drinks.length) parts.push(`Напитки: ${data.drinks.join(', ')}.`);
       if (summaryEl) summaryEl.textContent = parts.join(' ');
+
+      if (animate && window.gsap) {
+        const badge = successBox.querySelector('.rsvp-success__badge');
+        window.gsap.fromTo(
+          successBox,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }
+        );
+        if (badge) {
+          window.gsap.fromTo(
+            badge,
+            { scale: 0.4, rotate: -18 },
+            { scale: 1, rotate: 0, duration: 0.72, ease: 'back.out(1.7)' }
+          );
+        }
+      }
     }
 
     function sendExternal(payload) {
@@ -425,7 +456,7 @@ window.SponsaliaInteractions = (function () {
       } catch (_) {}
 
       sendExternal(payload);
-      showSuccess(payload);
+      showSuccess(payload, true);
       showToast('Ваш ответ сохранён. До встречи!');
     });
 
@@ -443,7 +474,6 @@ window.SponsaliaInteractions = (function () {
     initGallery();
     initLocation();
     initDressCode();
-    initGifts();
     initFaq();
     initNavDrawer();
     initRsvp();
