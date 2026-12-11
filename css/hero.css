@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Sponsalia Ivory — Hero Sky Stage, Baroque Lace Frame & Flying Doves
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 26px 96px;
+  text-align: center;
+  overflow: hidden;
+  background-color: #D7CBBF;
+}
+
+/* Live Sky Video + Poster Background */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__video,
+.hero__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__poster {
+  z-index: 0;
+}
+
+.hero__video {
+  z-index: 1;
+}
+
+/* Soft luminous cream scrim so dark slate/graphite typography reads effortlessly */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 242, 0.34) 0%,
+    rgba(250, 246, 242, 0.56) 36%,
+    rgba(250, 246, 242, 0.62) 56%,
+    rgba(250, 246, 242, 0.38) 84%,
+    rgba(250, 246, 242, 0.68) 100%
+  );
+}
+
+/* Slowly Gliding Distant Bird Silhouettes */
+.hero__birds {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sky-bird {
+  position: absolute;
+  color: rgba(85, 97, 123, 0.45);
+  will-change: transform, opacity;
+}
+
+.sky-bird--1 {
+  top: 15%;
+  left: -34px;
+  width: 24px;
+  animation: birdDrift1 22s linear infinite;
+}
+
+.sky-bird--2 {
+  top: 21%;
+  left: -48px;
+  width: 17px;
+  opacity: 0.7;
+  animation: birdDrift2 28s linear infinite 4s;
+}
+
+.sky-bird--3 {
+  top: 12%;
+  left: -28px;
+  width: 14px;
+  opacity: 0.55;
+  animation: birdDrift3 25s linear infinite 11s;
+}
+
+@keyframes birdDrift1 {
+  0% { transform: translate(0, 12px) scale(0.95); opacity: 0; }
+  12% { opacity: 0.65; }
+  85% { opacity: 0.65; }
+  100% { transform: translate(490px, -42px) scale(1.05); opacity: 0; }
+}
+
+@keyframes birdDrift2 {
+  0% { transform: translate(0, 6px) scale(0.9); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.5; }
+  100% { transform: translate(500px, -28px) scale(1); opacity: 0; }
+}
+
+@keyframes birdDrift3 {
+  0% { transform: translate(0, 18px) scale(0.85); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.45; }
+  100% { transform: translate(490px, -22px) scale(0.95); opacity: 0; }
+}
+
+/* White Baroque Lace Corner Frame */
+.hero__frame {
+  position: absolute;
+  inset: 14px;
+  z-index: 4;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.hero__frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(255, 255, 255, 0.58);
+}
+
+.hero-lace {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 2px 6px rgba(85, 97, 123, 0.16));
+}
+
+.hero-lace--tl { top: -2px; left: -2px; }
+.hero-lace--tr { top: -2px; right: -2px; transform: scaleX(-1); }
+.hero-lace--bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+.hero-lace--br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+
+/* Hero Center Content */
+.hero__inner {
+  position: relative;
+  z-index: 5;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(85, 97, 123, 0.38);
+  background: rgba(250, 246, 242, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--accent);
+  margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(85, 97, 123, 0.12);
+}
+
+.hero__kicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.hero__guest {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  min-height: 24px;
+}
+
+.hero__names {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(46px, 13vw, 58px);
+  line-height: 1.02;
+  color: var(--text-main);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgba(250, 246, 242, 0.85);
+}
+
+.hero__amp {
+  display: block;
+  font-size: 32px;
+  line-height: 1.05;
+  color: var(--accent);
+  margin: 2px 0;
+}
+
+.hero__divider {
+  width: 92px;
+  height: 1px;
+  margin: 20px auto 16px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.hero__date {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.hero__location {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+/* Bottom Flying White Doves + Scroll Cue */
+.hero__bottom {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.hero__doves {
+  width: 210px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(85, 97, 123, 0.18));
+  animation: dovesFloat 5.6s ease-in-out infinite;
+}
+
+@keyframes dovesFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+.hero__scroll {
+  margin-top: 8px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+/* Initial Hero Stagger State (revealed after preloader) */
+[data-hero-stagger] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+  .sky-bird,
+  .hero__doves {
+    animation: none;
+  }
+  [data-hero-stagger] {
+    opacity: 1;
+    transform: none;
+  }
+}
