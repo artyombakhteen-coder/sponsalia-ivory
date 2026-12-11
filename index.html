@@ -26,11 +26,6 @@
 </head>
 <body class="is-locked">
 
-  <!-- Silk Reading Progress Hairline -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div id="scrollProgressBar" class="scroll-progress__bar"></div>
-  </div>
-
   <!-- ======================================================================
        1. Opening Scene — Seamless 3D Embossed Folio Doors & Ivory Satin Bow
        ====================================================================== -->
@@ -92,7 +87,7 @@
   </div>
 
   <!-- ======================================================================
-       Sticky Top Slate Blue Header (Revealed on Scroll Past Hero)
+       Sticky Top Slate Blue Header + Docked Silk Reading Progress Bar
        ====================================================================== -->
   <header id="siteHeader" class="site-header" aria-label="Верхняя навигация">
     <a href="#hero" class="site-header__brand" aria-label="Наверх">
@@ -125,6 +120,9 @@
         <i data-lucide="menu" aria-hidden="true"></i>
       </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div id="scrollProgressBar" class="scroll-progress__bar"></div>
+    </div>
   </header>
 
   <!-- Overlay Navigation Drawer -->
@@ -144,8 +142,8 @@
         <li><a class="nav-drawer__link" href="#timing"><span>Программа дня</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
         <li><a class="nav-drawer__link" href="#location"><span>Локация и карта</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
         <li><a class="nav-drawer__link" href="#dresscode"><span>Дресс-код</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
-        <li><a class="nav-drawer__link" href="#details"><span>Подарки и FAQ</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
-        <li><a class="nav-drawer__link" href="#rsvp"><span>Анкета гостя (RSVP)</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a class="nav-drawer__link" href="#details"><span>Подарки и вопросы</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a class="nav-drawer__link" href="#anketa"><span>Подтвердить участие</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
       </ul>
       <div class="nav-drawer__foot">19 июня 2027 · Вилла «Бельведер»</div>
     </nav>
@@ -288,17 +286,25 @@
 
     <!-- Torn Paper Divider: Hero -> Cream (#FAF6F2) -->
     <div class="torn-divider torn-divider--hero-to-cream" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 16 L18 11 L36 17 L58 9 L82 16 L104 10 L128 18 L152 8 L178 15 L202 9 L226 17 L252 10 L276 16 L302 8 L328 15 L354 11 L378 17 L404 9 L424 15 L440 12 L440 28 L0 28 Z" fill="#FAF6F2"/>
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 17 L18 11 L36 18 L58 9 L82 17 L104 10 L128 19 L152 8 L178 16 L202 9 L226 18 L252 10 L276 17 L302 8 L328 16 L354 11 L378 18 L404 9 L424 16 L440 12 L440 30 L0 30 Z" fill="#FAF6F2"/>
       </svg>
     </div>
 
-    <!-- 3. Invitation, June 2027 Calendar & Countdown -->
+    <!-- 3. Invitation, Triptych Calendar (Reference Style) & Pearlescent Countdown -->
     <section id="invitation" class="paper-section paper-section--cream" aria-labelledby="invitationHeading">
+      <div class="section-watermark" data-watermark-parallax aria-hidden="true">19 · 06</div>
+
       <div class="section-header" data-reveal>
         <span class="eyebrow">Дорогие близкие</span>
         <h2 id="invitationHeading" class="section-title">Особенный <em>день</em></h2>
         <div class="hairline" aria-hidden="true"></div>
+      </div>
+
+      <!-- Optional Personalized Calligraphic Guest Insert (revealed when ?guest= is present) -->
+      <div id="invitePersonalCard" class="invite-personal" hidden data-reveal>
+        <span class="invite-personal__tag">Именное приглашение</span>
+        <p id="invitePersonalName" class="invite-personal__name"></p>
       </div>
 
       <div class="invite-copy" data-reveal>
@@ -310,22 +316,17 @@
         </p>
       </div>
 
+      <!-- 3-Day Editorial Calendar Triptych with Hand-Drawn Calligraphic Double Oval -->
       <div class="calendar-card" data-reveal>
-        <div class="calendar-card__head">
-          <span class="calendar-card__month">Июнь</span>
-          <span class="calendar-card__year">2027</span>
-        </div>
-        <div class="calendar-weekdays" aria-hidden="true">
-          <span>Пн</span>
-          <span>Вт</span>
-          <span>Ср</span>
-          <span>Чт</span>
-          <span>Пт</span>
-          <span>Сб</span>
-          <span>Вс</span>
-        </div>
-        <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Календарь на июнь 2027 года"></div>
-        <p class="calendar-card__caption">Суббота · 19 июня · Сбор гостей в 15:30</p>
+        <div id="calendarTriptych" class="calendar-triptych" role="region" aria-label="Дата свадьбы: 19 июня 2027 года"></div>
+      </div>
+
+      <div class="calendar-actions" data-reveal>
+        <p class="calendar-meta">Суббота · 19 июня 2027 · Сбор гостей в 15:30</p>
+        <button id="addToCalendarBtn" class="btn btn--outline calendar-save-btn" type="button">
+          <i data-lucide="calendar-plus" aria-hidden="true"></i>
+          <span>Добавить в календарь</span>
+        </button>
       </div>
 
       <div class="countdown-block" data-reveal>
@@ -353,13 +354,15 @@
 
     <!-- Torn Paper Divider: Cream (#FAF6F2) -> Blush (#F2EAE6) -->
     <div class="torn-divider torn-divider--cream-to-blush" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 14 L22 19 L46 11 L70 18 L94 10 L118 17 L146 9 L174 18 L198 11 L224 16 L248 8 L276 17 L300 11 L326 18 L352 10 L380 17 L406 11 L426 16 L440 13 L440 28 L0 28 Z" fill="#F2EAE6"/>
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 14 L22 20 L46 11 L70 19 L94 10 L118 18 L146 9 L174 19 L198 11 L224 17 L248 8 L276 18 L300 11 L326 19 L352 10 L380 18 L406 11 L426 17 L440 13 L440 30 L0 30 Z" fill="#F2EAE6"/>
       </svg>
     </div>
 
-    <!-- 4. Love Story & Photo Gallery -->
+    <!-- 4. Love Story, Polaroid Postcard Deck & Editorial Quote Interlude -->
     <section id="story" class="paper-section paper-section--blush" aria-labelledby="storyHeading">
+      <div class="section-watermark" data-watermark-parallax aria-hidden="true">М &amp; С</div>
+
       <div class="section-header" data-reveal>
         <span class="eyebrow">Love Story</span>
         <h2 id="storyHeading" class="section-title">Наша <em>история</em></h2>
@@ -369,89 +372,108 @@
         Всё началось с прогулки под тёплым майским дождём и разговора, который не захотелось заканчивать. С тех пор каждый день вместе стал нашим любимым путешествием — и теперь мы готовы открыть его новую главу.
       </p>
 
-      <img
-        class="ornament-divider"
-        src="./assets/ornament-divider.png"
-        alt=""
-        aria-hidden="true"
-        data-foil-reveal
-      >
+      <!-- Crisp Baroque Filigree SVG Divider with Foil Glint -->
+      <div class="story-filigree" data-foil-reveal aria-hidden="true">
+        <svg viewBox="0 0 260 44" fill="none">
+          <path d="M12 22H78M182 22H248" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+          <path d="M78 22C88 12 98 12 106 20C114 28 122 28 130 14C138 28 146 28 154 20C162 12 172 12 182 22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M96 22C102 30 112 31 120 22M164 22C158 30 148 31 140 22" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="130" cy="24" r="3" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="130" cy="7" r="1.8" fill="currentColor"/>
+          <circle cx="110" cy="14" r="1.4" fill="currentColor" fill-opacity="0.7"/>
+          <circle cx="150" cy="14" r="1.4" fill="currentColor" fill-opacity="0.7"/>
+        </svg>
+      </div>
 
+      <!-- Tactile Polaroid Postcards Gallery -->
       <div id="storySwiper" class="swiper story-swiper" data-reveal>
         <div class="swiper-wrapper">
           <div class="swiper-slide">
-            <div class="story-frame">
+            <figure class="story-polaroid story-polaroid--tilt-l">
               <a
                 href="./assets/gallery-1.jpg"
-                class="story-frame__inner glightbox"
+                class="story-polaroid__photo glightbox"
                 data-gallery="sponsalia-gallery"
-                data-title="Михаил и София — Прогулка на террасе"
+                data-title="Май 2023 · Первая прогулка под арками"
               >
-                <img class="story-frame__img" src="./assets/gallery-1.jpg" alt="Михаил и София идут за руку под каменными арками виллы">
-                <div class="story-frame__bar">
-                  <span class="story-frame__caption">Рука об руку</span>
-                  <span class="story-frame__zoom" aria-hidden="true">
-                    <i data-lucide="maximize-2"></i>
-                  </span>
-                </div>
+                <img class="story-polaroid__img" src="./assets/gallery-1.jpg" alt="Михаил и София идут за руку под каменными арками виллы">
+                <span class="story-polaroid__zoom" aria-hidden="true">
+                  <i data-lucide="maximize-2"></i>
+                </span>
               </a>
-            </div>
+              <figcaption class="story-polaroid__foot">
+                <span class="story-polaroid__date">Май 2023</span>
+                <span class="story-polaroid__caption">Рука об руку</span>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="swiper-slide">
-            <div class="story-frame">
+            <figure class="story-polaroid story-polaroid--tilt-r">
               <a
                 href="./assets/gallery-2.jpg"
-                class="story-frame__inner glightbox"
+                class="story-polaroid__photo glightbox"
                 data-gallery="sponsalia-gallery"
-                data-title="Михаил и София — У тихой воды"
+                data-title="Август 2025 · Наше путешествие у тихой воды"
               >
-                <img class="story-frame__img" src="./assets/gallery-2.jpg" alt="Михаил и София улыбаются на прогулке у воды">
-                <div class="story-frame__bar">
-                  <span class="story-frame__caption">Солнечный берег</span>
-                  <span class="story-frame__zoom" aria-hidden="true">
-                    <i data-lucide="maximize-2"></i>
-                  </span>
-                </div>
+                <img class="story-polaroid__img" src="./assets/gallery-2.jpg" alt="Михаил и София улыбаются на прогулке у воды">
+                <span class="story-polaroid__zoom" aria-hidden="true">
+                  <i data-lucide="maximize-2"></i>
+                </span>
               </a>
-            </div>
+              <figcaption class="story-polaroid__foot">
+                <span class="story-polaroid__date">Август 2025</span>
+                <span class="story-polaroid__caption">Солнечный берег</span>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="swiper-slide">
-            <div class="story-frame">
+            <figure class="story-polaroid story-polaroid--tilt-l">
               <a
                 href="./assets/gallery-3.jpg"
-                class="story-frame__inner glightbox"
+                class="story-polaroid__photo glightbox"
                 data-gallery="sponsalia-gallery"
-                data-title="Михаил и София — В золотом свете"
+                data-title="Сентябрь 2026 · То самое «Да» в золотом свете"
               >
-                <img class="story-frame__img" src="./assets/gallery-3.jpg" alt="Михаил и София в нежных объятиях на балконе">
-                <div class="story-frame__bar">
-                  <span class="story-frame__caption">Навсегда рядом</span>
-                  <span class="story-frame__zoom" aria-hidden="true">
-                    <i data-lucide="maximize-2"></i>
-                  </span>
-                </div>
+                <img class="story-polaroid__img" src="./assets/gallery-3.jpg" alt="Михаил и София в нежных объятиях на балконе">
+                <span class="story-polaroid__zoom" aria-hidden="true">
+                  <i data-lucide="maximize-2"></i>
+                </span>
               </a>
-            </div>
+              <figcaption class="story-polaroid__foot">
+                <span class="story-polaroid__date">Сентябрь 2026</span>
+                <span class="story-polaroid__caption">Навсегда рядом</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="swiper-pagination"></div>
       </div>
+
+      <p id="storyChapterNote" class="story-chapter" aria-live="polite" data-reveal>
+        <strong>Глава I · Май 2023:</strong> случайная прогулка под дождём, подарившая долгие разговоры до рассвета.
+      </p>
+
+      <blockquote class="story-quote" data-reveal>
+        «Два сердца, один путь и целый тёплый вечер, чтобы разделить это счастье с вами»
+      </blockquote>
     </section>
 
-    <!-- Torn Paper Divider: Blush (#F2EAE6) -> Cream (#FAF6F2) -->
-    <div class="torn-divider torn-divider--blush-to-cream" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 15 L20 9 L44 17 L68 11 L96 18 L124 9 L150 16 L176 10 L204 18 L230 9 L258 17 L284 11 L312 18 L340 10 L366 16 L394 9 L420 17 L440 12 L440 28 L0 28 Z" fill="#FAF6F2"/>
+    <!-- Torn Paper Divider: Blush (#F2EAE6) -> Contrast Slate Blue (#55617B) -->
+    <div class="torn-divider torn-divider--blush-to-slate" aria-hidden="true">
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 15 L20 9 L44 18 L68 11 L96 19 L124 9 L150 17 L176 10 L204 19 L230 9 L258 18 L284 11 L312 19 L340 10 L366 17 L394 9 L420 18 L440 12 L440 30 L0 30 Z" fill="#55617B"/>
       </svg>
     </div>
 
-    <!-- 5. Program of the Day (Timeline) -->
-    <section id="timing" class="paper-section paper-section--cream" aria-labelledby="timingHeading">
+    <!-- 5. Program of the Day (CONTRAST SCENE — Deep Slate Blue Canvas #55617B) -->
+    <section id="timing" class="paper-section paper-section--slate" aria-labelledby="timingHeading">
+      <div class="section-watermark" data-watermark-parallax aria-hidden="true">16 : 00</div>
+
       <div class="section-header" data-reveal>
         <img
-          class="section-sketch section-sketch--olive"
+          class="section-sketch section-sketch--olive section-sketch--on-dark"
           src="./assets/olive-sketch.png"
           alt=""
           aria-hidden="true"
@@ -460,11 +482,11 @@
         <span class="eyebrow">19 июня 2027</span>
         <h2 id="timingHeading" class="section-title">Программа <em>дня</em></h2>
         <p class="section-lead">
-          Спокойный, размеренный ритм, чтобы вы насладились каждым моментом вечера.
+          Спокойный, размеренный ритм, чтобы вы насладились каждым мгновением вечера.
         </p>
       </div>
 
-      <div id="timelineList" class="timeline">
+      <div id="timelineList" class="timeline timeline--on-dark">
         <div class="timeline__track" aria-hidden="true">
           <div id="timelineProgress" class="timeline__progress"></div>
         </div>
@@ -473,10 +495,11 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">15:30</span>
+            <span class="timeline-item__mood">Сад у виллы · Живая акустика</span>
           </div>
           <h3 class="timeline-item__title">Сбор гостей</h3>
           <p class="timeline-item__desc">
-            Лёгкий приветственный фуршет в саду у виллы, игристое, живая акустика и первые тёплые объятия.
+            Лёгкий приветственный фуршет в тени оливковых деревьев, игристое и первые тёплые объятия.
           </p>
         </article>
 
@@ -484,10 +507,11 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">16:00</span>
+            <span class="timeline-item__mood">Терраса с видом на воду</span>
           </div>
           <h3 class="timeline-item__title">Выездная церемония</h3>
           <p class="timeline-item__desc">
-            Самый трогательный момент дня на открытой террасе с видом на воду, где мы скажем друг другу «да».
+            Самый трогательный момент дня под открытым небом, где мы скажем друг другу «да».
           </p>
         </article>
 
@@ -495,10 +519,11 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">18:30</span>
+            <span class="timeline-item__mood">Зал «Бельведер» · Свечи</span>
           </div>
           <h3 class="timeline-item__title">Праздничный ужин</h3>
           <p class="timeline-item__desc">
-            Уютный банкет при свечах в зале «Бельведер», авторская кухня, искренние тосты и любимые мелодии.
+            Уютный банкет при свечах, авторская кухня, искренние тосты и любимые мелодии.
           </p>
         </article>
 
@@ -506,6 +531,7 @@
           <span class="timeline-item__dot" aria-hidden="true"></span>
           <div class="timeline-item__head">
             <span class="timeline-item__time">21:30</span>
+            <span class="timeline-item__mood">Огни у воды · Танцпол</span>
           </div>
           <h3 class="timeline-item__title">Торт и танцы под звёздами</h3>
           <p class="timeline-item__desc">
@@ -515,14 +541,14 @@
       </div>
     </section>
 
-    <!-- Torn Paper Divider: Cream (#FAF6F2) -> Blush (#F2EAE6) -->
-    <div class="torn-divider torn-divider--cream-to-blush" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 16 L24 10 L50 18 L78 9 L106 16 L132 10 L160 18 L188 11 L216 17 L244 9 L272 16 L300 10 L328 18 L356 10 L386 17 L414 11 L440 15 L440 28 L0 28 Z" fill="#F2EAE6"/>
+    <!-- Torn Paper Divider: Slate (#48536B) -> Blush (#F2EAE6) -->
+    <div class="torn-divider torn-divider--slate-to-blush" aria-hidden="true">
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 16 L24 10 L50 19 L78 9 L106 17 L132 10 L160 19 L188 11 L216 18 L244 9 L272 17 L300 10 L328 19 L356 10 L386 18 L414 11 L440 15 L440 30 L0 30 Z" fill="#F2EAE6"/>
       </svg>
     </div>
 
-    <!-- 6. Location & Interactive Map -->
+    <!-- 6. Location & Interactive Map (Arch Villa Photo + Postmark Stamp) -->
     <section id="location" class="paper-section paper-section--blush" aria-labelledby="locationHeading">
       <div class="section-header" data-reveal>
         <img
@@ -535,84 +561,91 @@
         <h2 id="locationHeading" class="section-title">Локация <em>и карта</em></h2>
       </div>
 
-      <div class="location-card" data-reveal>
-        <div class="location-card__inner">
-          <div class="venue-photo" data-photo-reveal>
+      <div class="location-postcard" data-reveal>
+        <div class="venue-arch-wrap">
+          <div class="venue-arch" data-photo-reveal>
             <img src="./assets/venue.jpg" alt="Вилла Бельведер на берегу реки с кипарисами и садом">
           </div>
-
-          <h3 class="venue-name">Вилла «Бельведер»</h3>
-          <p class="venue-address">Подмосковье, Набережная реки, д. 12</p>
-
-          <div class="venue-stages">
-            <div class="venue-stage">
-              <span class="venue-stage__label">Церемония</span>
-              <span class="venue-stage__time">16:00</span>
-              <span class="venue-stage__place">Терраса у воды</span>
-            </div>
-            <div class="venue-stage">
-              <span class="venue-stage__label">Ужин</span>
-              <span class="venue-stage__time">18:30</span>
-              <span class="venue-stage__place">Зал «Бельведер»</span>
-            </div>
+          <div class="venue-stamp" aria-hidden="true">
+            <span class="venue-stamp__inner">
+              <span>19·06·2027</span>
+              <strong>БЕЛЬВЕДЕР</strong>
+              <span>16 : 00</span>
+            </span>
           </div>
+        </div>
 
-          <div class="venue-actions">
-            <button id="copyAddressBtn" class="btn btn--outline" type="button">
-              <i data-lucide="copy" aria-hidden="true"></i>
-              <span>Скопировать адрес</span>
-            </button>
-            <button
-              id="toggleMapBtn"
-              class="btn btn--primary"
-              type="button"
-              aria-expanded="false"
-              aria-controls="mapDrawer"
-            >
-              <i data-lucide="map-pin" aria-hidden="true"></i>
-              <span>Открыть на карте</span>
-            </button>
+        <h3 class="venue-name">Вилла «Бельведер»</h3>
+        <p class="venue-address">Подмосковье, Набережная реки, д. 12</p>
+
+        <div class="venue-stages">
+          <div class="venue-stage">
+            <span class="venue-stage__label">Церемония</span>
+            <span class="venue-stage__time">16:00</span>
+            <span class="venue-stage__place">Терраса у воды</span>
           </div>
+          <div class="venue-stage">
+            <span class="venue-stage__label">Ужин</span>
+            <span class="venue-stage__time">18:30</span>
+            <span class="venue-stage__place">Зал «Бельведер»</span>
+          </div>
+        </div>
 
-          <div id="mapDrawer" class="map-drawer" role="region" aria-label="Интерактивная карта проезда">
-            <div class="map-drawer__content">
-              <div class="map-box">
-                <iframe
-                  id="venueMapFrame"
-                  class="map-box__frame"
-                  title="Карта расположения Виллы Бельведер"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-                <div class="map-box__bar">
-                  <span>Набережная реки, д. 12</span>
-                  <a
-                    id="mapExternalLink"
-                    class="map-box__link"
-                    href="https://yandex.ru/maps/?rtext=~55.8142,37.2418&rtt=auto"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>Яндекс.Карты</span>
-                    <i data-lucide="external-link" aria-hidden="true"></i>
-                  </a>
-                </div>
+        <div class="venue-actions">
+          <button id="copyAddressBtn" class="btn btn--outline" type="button">
+            <i data-lucide="copy" aria-hidden="true"></i>
+            <span>Скопировать адрес</span>
+          </button>
+          <button
+            id="toggleMapBtn"
+            class="btn btn--primary"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mapDrawer"
+          >
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span>Открыть на карте</span>
+          </button>
+        </div>
+
+        <div id="mapDrawer" class="map-drawer" role="region" aria-label="Интерактивная карта проезда">
+          <div class="map-drawer__content">
+            <div class="map-box">
+              <iframe
+                id="venueMapFrame"
+                class="map-box__frame"
+                title="Карта расположения Виллы Бельведер"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="map-box__bar">
+                <span>Набережная реки, д. 12</span>
+                <a
+                  id="mapExternalLink"
+                  class="map-box__link"
+                  href="https://yandex.ru/maps/?rtext=~55.8142,37.2418&rtt=auto"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Яндекс.Карты</span>
+                  <i data-lucide="external-link" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="travel-hints">
-            <div class="travel-hint">
-              <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="car"></i></span>
-              <span><strong>На автомобиле:</strong> 25 минут от МКАД по Новорижскому шоссе до въезда на Набережную.</span>
-            </div>
-            <div class="travel-hint">
-              <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="bus"></i></span>
-              <span><strong>Трансфер:</strong> комфортный микроавтобус отправится в 14:30 от м. «Крылатское».</span>
-            </div>
-            <div class="travel-hint">
-              <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="parking-circle"></i></span>
-              <span><strong>Парковка:</strong> бесплатная охраняемая парковка на территории виллы.</span>
-            </div>
+        <div class="travel-hints">
+          <div class="travel-hint">
+            <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="car"></i></span>
+            <span><strong>На автомобиле:</strong> 25 минут от МКАД по Новорижскому шоссе до въезда на Набережную.</span>
+          </div>
+          <div class="travel-hint">
+            <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="bus"></i></span>
+            <span><strong>Трансфер:</strong> комфортный микроавтобус отправится в 14:30 от м. «Крылатское».</span>
+          </div>
+          <div class="travel-hint">
+            <span class="travel-hint__icon" aria-hidden="true"><i data-lucide="parking-circle"></i></span>
+            <span><strong>Парковка:</strong> бесплатная охраняемая парковка на территории виллы.</span>
           </div>
         </div>
       </div>
@@ -620,12 +653,12 @@
 
     <!-- Torn Paper Divider: Blush (#F2EAE6) -> Cream (#FAF6F2) -->
     <div class="torn-divider torn-divider--blush-to-cream" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 14 L26 19 L54 11 L82 17 L110 9 L140 16 L168 10 L196 18 L224 10 L254 17 L282 9 L310 16 L340 11 L368 18 L398 10 L422 16 L440 13 L440 28 L0 28 Z" fill="#FAF6F2"/>
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 14 L26 20 L54 11 L82 18 L110 9 L140 17 L168 10 L196 19 L224 10 L254 18 L282 9 L310 17 L340 11 L368 19 L398 10 L422 17 L440 13 L440 30 L0 30 Z" fill="#FAF6F2"/>
       </svg>
     </div>
 
-    <!-- 7. Dress Code -->
+    <!-- 7. Dress Code — Tactile Silk/Linen Fabric Swatches + For Her / For Him Switcher -->
     <section id="dresscode" class="paper-section paper-section--cream" aria-labelledby="dresscodeHeading">
       <div class="section-header" data-reveal>
         <img
@@ -640,54 +673,82 @@
 
       <p class="dresscode-accent" data-reveal>Вечерняя элегантность</p>
       <p class="dresscode-lead" data-reveal>
-        Нам будет невероятно приятно, если ваши наряды поддержат спокойную природную палитру нашей свадьбы. Нажмите на оттенок, чтобы увидеть подсказку.
+        Нам будет невероятно приятно, если ваши наряды поддержат природную шёлковую палитру вечера. Коснитесь ткани, чтобы увидеть оттенок.
       </p>
 
-      <div id="swatchRow" class="swatch-row" role="group" aria-label="Палитра дресс-кода" data-reveal></div>
+      <div id="swatchRow" class="swatch-row" role="group" aria-label="Ткани и оттенки дресс-кода" data-reveal></div>
 
       <div class="swatch-caption" aria-live="polite" data-reveal>
+        <span id="swatchTopBar" class="swatch-caption__bar" aria-hidden="true"></span>
         <span id="swatchName" class="swatch-caption__name">Пыльно-синий</span>
         <span id="swatchNote" class="swatch-caption__note">Благородный сланцевый синий для костюмов и вечерних платьев</span>
       </div>
 
+      <!-- Lookbook Tips: Для неё / Для него -->
+      <div class="look-guide" data-reveal>
+        <div id="lookTabs" class="look-tabs" role="tablist" aria-label="Рекомендации образов">
+          <button class="look-tab is-active" type="button" role="tab" aria-selected="true" data-look="her">Для неё</button>
+          <button class="look-tab" type="button" role="tab" aria-selected="false" data-look="him">Для него</button>
+        </div>
+        <p id="lookTipText" class="look-tip"></p>
+      </div>
+
       <p class="dresscode-note" data-reveal>
-        Будем признательны, если вы оставите чисто-белый цвет для образа невесты.
+        Будем признательны, если вы оставите чисто-белый цвет для образа невесты. Вечером у реки свежо — мы подготовим пледы, а лёгкая накидка будет кстати.
       </p>
     </section>
 
     <!-- Torn Paper Divider: Cream (#FAF6F2) -> Blush (#F2EAE6) -->
     <div class="torn-divider torn-divider--cream-to-blush" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 15 L20 10 L46 18 L74 11 L102 17 L130 9 L158 16 L186 10 L214 18 L242 9 L270 16 L298 11 L326 18 L354 10 L384 17 L412 10 L440 15 L440 28 L0 28 Z" fill="#F2EAE6"/>
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 15 L20 10 L46 19 L74 11 L102 18 L130 9 L158 17 L186 10 L214 19 L242 9 L270 17 L298 11 L326 19 L354 10 L384 18 L412 10 L440 15 L440 30 L0 30 Z" fill="#F2EAE6"/>
       </svg>
     </div>
 
-    <!-- 8. Details, Gifts & FAQ Accordion + Organizer -->
+    <!-- 8. Details: Wax-Sealed Gifts Envelope + Editorial FAQ + Organizer -->
     <section id="details" class="paper-section paper-section--blush" aria-labelledby="detailsHeading">
       <div class="section-header" data-reveal>
         <span class="eyebrow">Важные детали</span>
         <h2 id="detailsHeading" class="section-title">Подарки <em>и вопросы</em></h2>
       </div>
 
-      <!-- Gifts / Instead of Flowers -->
-      <article class="gifts-card" data-reveal>
-        <div class="gifts-card__icon" aria-hidden="true">
-          <i data-lucide="gift"></i>
+      <!-- Interactive Wax-Sealed Gift Letter -->
+      <article id="giftsEnvelope" class="gifts-envelope" data-reveal>
+        <button
+          id="giftsEnvelopeBtn"
+          class="gifts-envelope__seal-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="giftsEnvelopeLetter"
+        >
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-seal__inner">М&amp;С</span>
+          </span>
+          <span class="gifts-envelope__heading">Письмо о подарках и цветах</span>
+          <span id="giftsEnvelopeHint" class="gifts-envelope__cta">Коснитесь печати, чтобы открыть</span>
+        </button>
+
+        <div id="giftsEnvelopeLetter" class="gifts-envelope__drawer">
+          <div class="gifts-envelope__drawer-inner">
+            <div class="gifts-envelope__sheet">
+              <p>
+                Самый главный подарок для нас — ваше присутствие и тёплые объятия. Мы просим не дарить живые букеты, так как сразу после свадьбы улетаем в путешествие.
+              </p>
+              <p>
+                Если вы захотите порадовать нас дополнительно, мы будем искренне благодарны за вклад в наше свадебное путешествие — в любом удобном для вас формате.
+              </p>
+            </div>
+          </div>
         </div>
-        <h3 class="gifts-card__title">Подарки и цветы</h3>
-        <p class="gifts-card__text">
-          Самый главный подарок для нас — ваше присутствие и тёплые объятия. Мы просим не дарить живые букеты, так как сразу после свадьбы улетаем в путешествие. Если вы захотите порадовать нас дополнительно, мы будем благодарны за вклад в наше свадебное путешествие.
-        </p>
-        <div class="gifts-card__ornament" aria-hidden="true"></div>
       </article>
 
-      <!-- FAQ Accordion -->
+      <!-- Editorial Hairline FAQ Accordion -->
       <div class="faq-block" data-reveal>
         <h3 class="faq-block__heading">Частые вопросы</h3>
         <div id="faqList" class="faq-list"></div>
       </div>
 
-      <!-- Organizer Contact Card -->
+      <!-- Coordinator Contact Card -->
       <article class="organizer-card" data-reveal>
         <span class="organizer-card__role">Свадебный организатор</span>
         <h3 class="organizer-card__name">Елена Волкова</h3>
@@ -714,33 +775,35 @@
 
     <!-- Torn Paper Divider: Blush (#F2EAE6) -> Cream (#FAF6F2) -->
     <div class="torn-divider torn-divider--blush-to-cream" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 16 L22 10 L48 17 L76 9 L104 17 L132 10 L160 18 L188 10 L216 17 L244 9 L272 17 L300 10 L328 18 L356 11 L384 17 L414 10 L440 15 L440 28 L0 28 Z" fill="#FAF6F2"/>
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 16 L22 10 L48 18 L76 9 L104 18 L132 10 L160 19 L188 10 L216 18 L244 9 L272 18 L300 10 L328 19 L356 11 L384 18 L414 10 L440 15 L440 30 L0 30 Z" fill="#FAF6F2"/>
       </svg>
     </div>
 
-    <!-- 9. Guest Questionnaire (RSVP) -->
-    <section id="rsvp" class="paper-section paper-section--cream" aria-labelledby="rsvpHeading">
+    <!-- 9. Guest Questionnaire (Zero "RSVP" text anywhere) -->
+    <section id="anketa" class="paper-section paper-section--cream" aria-labelledby="anketaHeading">
       <div class="section-header" data-reveal>
         <span class="eyebrow">Анкета гостя</span>
-        <h2 id="rsvpHeading" class="section-title">Подтвердите <em>участие</em></h2>
+        <h2 id="anketaHeading" class="section-title">Подтвердите <em>участие</em></h2>
       </div>
 
-      <p id="rsvpGuestNote" class="rsvp-guest-note" data-reveal>Будем счастливы видеть вас</p>
+      <p id="anketaGuestNote" class="anketa-guest-note" data-reveal>Будем счастливы видеть вас</p>
 
-      <div class="rsvp-deadline-wrap" data-reveal>
-        <span class="rsvp-deadline">
+      <div class="anketa-deadline-wrap" data-reveal>
+        <span class="anketa-deadline">
           <i data-lucide="calendar-check" aria-hidden="true"></i>
           <span>Просим ответить до 25 мая 2027 года</span>
         </span>
       </div>
 
-      <div class="rsvp-card" data-reveal>
-        <form id="rsvpForm" class="rsvp-form" novalidate>
+      <div class="anketa-card" data-reveal>
+        <canvas id="confettiCanvas" class="anketa-confetti" aria-hidden="true"></canvas>
+
+        <form id="anketaForm" class="anketa-form" novalidate>
           <div class="field-group">
-            <label class="field-label" for="rsvpName">Ваше имя и фамилия</label>
+            <label class="field-label" for="anketaName">Ваше имя и фамилия</label>
             <input
-              id="rsvpName"
+              id="anketaName"
               class="field-input"
               type="text"
               name="name"
@@ -770,11 +833,11 @@
             </div>
           </div>
 
-          <div id="rsvpAttendanceExtras">
+          <div id="anketaAttendanceExtras">
             <div class="field-group" style="margin-bottom: 18px;">
-              <label class="field-label" for="rsvpPlusOne">Будете с парой? (необязательно)</label>
+              <label class="field-label" for="anketaPlusOne">Будете с парой? (необязательно)</label>
               <input
-                id="rsvpPlusOne"
+                id="anketaPlusOne"
                 class="field-input"
                 type="text"
                 name="plusOne"
@@ -808,63 +871,82 @@
               </div>
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="rsvpDietary">Пожелания по питанию / аллергии</label>
+            <div class="field-group" style="margin-bottom: 18px;">
+              <label class="field-label" for="anketaDietary">Пожелания по питанию / аллергии</label>
               <input
-                id="rsvpDietary"
+                id="anketaDietary"
                 class="field-input"
                 type="text"
                 name="dietary"
                 placeholder="Например, вегетарианское меню или аллергия на орехи"
               >
             </div>
+
+            <div class="field-group">
+              <label class="field-label" for="anketaSong">Ваш трек для танцпола</label>
+              <input
+                id="anketaSong"
+                class="field-input"
+                type="text"
+                name="song"
+                placeholder="Исполнитель и песня, под которую хочется танцевать"
+              >
+            </div>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="rsvpComment">Комментарий паре</label>
+            <label class="field-label" for="anketaComment">Комментарий паре</label>
             <textarea
-              id="rsvpComment"
+              id="anketaComment"
               class="field-textarea"
               name="comment"
               placeholder="Тёплые слова или пожелания по трансферу"
             ></textarea>
           </div>
 
-          <div id="rsvpError" class="rsvp-error" role="alert"></div>
+          <div id="anketaError" class="anketa-error" role="alert"></div>
 
-          <button type="submit" class="btn btn--primary rsvp-submit-btn">
+          <button type="submit" class="btn btn--primary anketa-submit-btn">
             <span>Отправить ответ</span>
             <i data-lucide="send" aria-hidden="true"></i>
           </button>
         </form>
 
-        <div id="rsvpSuccess" class="rsvp-success" aria-live="polite">
-          <div class="rsvp-success__badge" aria-hidden="true">
-            <i data-lucide="check"></i>
+        <div id="anketaSuccess" class="anketa-success" aria-live="polite">
+          <div class="wax-stamp" aria-hidden="true">
+            <span class="wax-stamp__ring"></span>
+            <span class="wax-stamp__label">Ждём<br>с любовью</span>
           </div>
-          <h3 class="rsvp-success__title">Спасибо за ответ!</h3>
-          <p id="rsvpSuccessSummary" class="rsvp-success__summary"></p>
-          <button id="rsvpEditBtn" class="btn btn--outline" type="button">
-            <i data-lucide="pencil" aria-hidden="true"></i>
-            <span>Изменить ответ</span>
-          </button>
+          <h3 class="anketa-success__title">Спасибо за ответ!</h3>
+          <p id="anketaSuccessSummary" class="anketa-success__summary"></p>
+          <div class="anketa-success__actions">
+            <button id="anketaCalendarBtn" class="btn btn--primary" type="button">
+              <i data-lucide="calendar-plus" aria-hidden="true"></i>
+              <span>В календарь</span>
+            </button>
+            <button id="anketaEditBtn" class="btn btn--outline" type="button">
+              <i data-lucide="pencil" aria-hidden="true"></i>
+              <span>Изменить ответ</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Torn Paper Divider: Cream (#FAF6F2) -> Blush (#F2EAE6) Finale -->
-    <div class="torn-divider torn-divider--cream-to-blush" aria-hidden="true">
-      <svg viewBox="0 0 440 28" preserveAspectRatio="none">
-        <path d="M0 14 L24 18 L52 10 L80 17 L108 9 L136 16 L166 10 L194 18 L222 10 L250 17 L278 9 L308 16 L336 10 L366 18 L396 11 L424 17 L440 13 L440 28 L0 28 Z" fill="#F2EAE6"/>
+    <!-- Torn Paper Divider: Cream (#FAF6F2) -> Evening Slate Finale (#444F68) -->
+    <div class="torn-divider torn-divider--cream-to-slate-evening" aria-hidden="true">
+      <svg viewBox="0 0 440 30" preserveAspectRatio="none">
+        <path d="M0 14 L24 19 L52 10 L80 18 L108 9 L136 17 L166 10 L194 19 L222 10 L250 18 L278 9 L308 17 L336 10 L366 19 L396 11 L424 18 L440 13 L440 30 L0 30 Z" fill="#444F68"/>
       </svg>
     </div>
 
-    <!-- 10. Finale Footer -->
-    <footer class="finale">
+    <!-- 10. Evening Starlight Finale -->
+    <footer class="finale finale--evening">
+      <div id="finaleStars" class="finale__stars" aria-hidden="true"></div>
       <div class="finale__monogram" data-reveal aria-hidden="true">М&amp;С</div>
       <p class="finale__subtitle" data-reveal>С любовью</p>
       <h2 class="finale__names" data-reveal>Михаил &amp; София</h2>
-      <p class="finale__date" data-reveal>19 июня 2027 года</p>
+      <p class="finale__date" data-reveal>19 июня 2027 года · Вилла «Бельведер»</p>
       <a class="finale__contact" href="https://t.me/belvedere_wedding_org" target="_blank" rel="noopener noreferrer" data-reveal>
         <i data-lucide="message-circle" aria-hidden="true"></i>
         <span>Связаться с организатором</span>

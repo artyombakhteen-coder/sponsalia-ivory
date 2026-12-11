@@ -5,12 +5,12 @@
 
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh + 24px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 46px 26px 46px;
+  padding: 44px 26px 64px;
   text-align: center;
   overflow: hidden;
   background-color: #D7CBBF;
@@ -196,11 +196,12 @@
 
 .hero__crest {
   position: relative;
+  overflow: hidden;
   width: 60px;
   height: 60px;
   border-radius: 50%;
   border: 1px solid rgba(85, 97, 123, 0.42);
-  background: rgba(250, 246, 242, 0.78);
+  background: rgba(250, 246, 242, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,6 +211,21 @@
   color: var(--accent);
   margin-bottom: 18px;
   box-shadow: 0 8px 24px rgba(85, 97, 123, 0.14);
+}
+
+.hero__crest::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
+  transform: translateX(-140%);
+  animation: crestGlint 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes crestGlint {
+  0%, 66% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
 }
 
 .hero__crest::after {
@@ -321,7 +337,9 @@
   width: 204px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 22px rgba(85, 97, 123, 0.18));
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 50%, rgba(0, 0, 0, 0.36) 76%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 50%, rgba(0, 0, 0, 0.36) 76%, transparent 98%);
+  filter: brightness(0.99) saturate(0.92) drop-shadow(0 12px 22px rgba(85, 97, 123, 0.16));
   animation: dovesFloat 6.2s ease-in-out infinite;
   will-change: transform;
 }
@@ -455,6 +473,7 @@
   .sky-bird,
   .sun-mote,
   .hero__doves,
+  .hero__crest::before,
   .hero__crest::after,
   .hero-music__orb.is-playing::before,
   .hero__scroll-line::after {

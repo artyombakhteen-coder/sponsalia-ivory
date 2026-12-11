@@ -73,9 +73,9 @@ window.SponsaliaScroll = (function () {
     if (!target) return;
 
     if (lenis) {
-      lenis.scrollTo(target, { offset: -62, duration: 1.05 });
+      lenis.scrollTo(target, { offset: -72, duration: 1.05 });
     } else {
-      const y = target.getBoundingClientRect().top + window.scrollY - 62;
+      const y = target.getBoundingClientRect().top + window.scrollY - 72;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
   }
@@ -179,7 +179,8 @@ window.SponsaliaScroll = (function () {
     const foilEls = Array.from(document.querySelectorAll('[data-foil-reveal]'));
     const sketchEls = Array.from(document.querySelectorAll('[data-sketch-reveal]'));
     const photoEls = Array.from(document.querySelectorAll('[data-photo-reveal]'));
-    const weddingDayCell = document.querySelector('.calendar-day--wedding');
+    const watermarkEls = Array.from(document.querySelectorAll('[data-watermark-parallax]'));
+    const triptychEl = document.getElementById('calendarTriptych');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!window.gsap || !window.ScrollTrigger || reduced) {
@@ -188,7 +189,7 @@ window.SponsaliaScroll = (function () {
         el.style.transform = 'none';
         el.style.clipPath = 'none';
       });
-      if (weddingDayCell) weddingDayCell.classList.add('is-drawn');
+      if (triptychEl) triptychEl.classList.add('is-drawn');
       const timelineProg = document.getElementById('timelineProgress');
       if (timelineProg) timelineProg.style.transform = 'scaleY(1)';
       document.querySelectorAll('.timeline-item').forEach((item) => item.classList.add('is-lit'));
@@ -247,14 +248,32 @@ window.SponsaliaScroll = (function () {
       );
     });
 
-    // 3. Calendar hand-drawn contour heart draw-in
-    if (weddingDayCell) {
+    // Background calligraphic watermarks gentle scroll parallax
+    watermarkEls.forEach((mark) => {
+      window.gsap.fromTo(
+        mark,
+        { y: -16 },
+        {
+          y: 36,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: mark.parentElement || mark,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6
+          }
+        }
+      );
+    });
+
+    // 3. Calendar hand-drawn double calligraphic oval draw-in
+    if (triptychEl) {
       window.ScrollTrigger.create({
         trigger: '.calendar-card',
-        start: 'top 82%',
+        start: 'top 84%',
         once: true,
         onEnter: () => {
-          weddingDayCell.classList.add('is-drawn');
+          triptychEl.classList.add('is-drawn');
         }
       });
     }
@@ -399,10 +418,10 @@ window.SponsaliaScroll = (function () {
           el.style.clipPath = 'none';
         }
       });
-      if (weddingDayCell && !weddingDayCell.classList.contains('is-drawn')) {
-        const rect = weddingDayCell.getBoundingClientRect();
+      if (triptychEl && !triptychEl.classList.contains('is-drawn')) {
+        const rect = triptychEl.getBoundingClientRect();
         if (rect.top < window.innerHeight) {
-          weddingDayCell.classList.add('is-drawn');
+          triptychEl.classList.add('is-drawn');
         }
       }
     }, 6000);

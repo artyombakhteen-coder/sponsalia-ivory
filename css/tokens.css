@@ -7,22 +7,30 @@
   /* Core Palette */
   --bg-cream: #FAF6F2;
   --bg-blush: #F2EAE6;
-  --bg-desktop: #E6DDD6;
+  --bg-slate: #55617B;
+  --bg-slate-deep: #444F68;
+  --bg-desktop: #EAE1DA;
   --surface-white: #FFFFFF;
   --surface-ivory: #FDFBF9;
+  --surface-tint: #FAF3EC;
 
-  /* Accent — Dusty Slate Blue */
+  /* Accent — Dusty Slate Blue & Soft Champagne Gold */
   --accent: #55617B;
   --accent-hover: #444F68;
   --accent-soft: rgba(85, 97, 123, 0.09);
   --accent-line: rgba(85, 97, 123, 0.25);
   --accent-line-strong: rgba(85, 97, 123, 0.42);
   --gold-soft: #CBB99B;
+  --gold-line: rgba(203, 185, 155, 0.48);
 
   /* Typography Ink */
   --text-main: #3A383C;
   --text-muted: #7C7470;
   --text-light: #FAF6F2;
+  --text-light-muted: rgba(250, 246, 242, 0.78);
+
+  /* Cotton Paper Noise Texture SVG */
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 
   /* Font Families */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -30,7 +38,7 @@
 
   /* Radii & Motion */
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-md: 16px;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
@@ -61,13 +69,42 @@ body {
   color: var(--text-main);
   background-color: var(--bg-desktop);
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(250, 246, 242, 0.72), transparent 46%),
-    radial-gradient(circle at 82% 84%, rgba(85, 97, 123, 0.09), transparent 50%);
+    radial-gradient(circle at 14% 16%, rgba(250, 246, 242, 0.85), transparent 44%),
+    radial-gradient(circle at 86% 22%, rgba(85, 97, 123, 0.11), transparent 46%),
+    radial-gradient(circle at 82% 84%, rgba(203, 185, 155, 0.14), transparent 48%),
+    var(--paper-noise);
   background-attachment: fixed;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+/* Desktop Architectural Passe-Partout Ambient Framing */
+@media (min-width: 768px) {
+  body::before,
+  body::after {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::before {
+    content: '';
+    inset: 22px;
+    border: 1px solid rgba(85, 97, 123, 0.14);
+    border-radius: 6px;
+  }
+
+  body::after {
+    content: 'МИХАИЛ & СОФИЯ  ·  19 · 06 · 2027  ·  ВИЛЛА «БЕЛЬВЕДЕР»';
+    left: 38px;
+    bottom: 34px;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    color: rgba(85, 97, 123, 0.42);
+  }
 }
 
 body.is-locked {
@@ -102,18 +139,15 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Silk Reading Progress Hairline along top of mobile column */
+/* Silk Reading Progress Hairline neatly docked along bottom edge of Sticky Header */
 .scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: var(--shell-max);
-  height: 2.5px;
-  z-index: 105;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
   pointer-events: none;
-  background: transparent;
+  background: rgba(250, 246, 242, 0.14);
 }
 
 .scroll-progress__bar {
@@ -121,26 +155,32 @@ a {
   height: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(203, 185, 155, 0.85), rgba(250, 246, 242, 0.96), var(--gold-soft));
+  background: linear-gradient(90deg, rgba(203, 185, 155, 0.9), #FAF6F2, var(--gold-soft));
   will-change: transform;
 }
 
 /* Main Centered Mobile-First Shell */
 .page-shell {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--shell-max);
   min-height: 100svh;
   margin: 0 auto;
   background-color: var(--bg-cream);
-  box-shadow: 0 24px 80px rgba(58, 56, 60, 0.14);
+  box-shadow: 0 24px 80px rgba(58, 56, 60, 0.16);
   overflow-x: clip;
 }
 
-/* Alternating Paper Sections */
+/* Alternating Paper & Contrast Slate Sections */
 .paper-section {
   position: relative;
-  padding: 56px var(--pad-x) 64px;
+  padding: 68px var(--pad-x) 70px;
+  overflow: hidden;
+}
+
+.paper-section[id] {
+  scroll-margin-top: 74px;
 }
 
 .paper-section--cream {
@@ -151,45 +191,96 @@ a {
   background-color: var(--bg-blush);
 }
 
-/* Subtle cotton-paper grain overlay */
+.paper-section--slate {
+  background: radial-gradient(circle at 50% 0%, rgba(114, 129, 160, 0.34), transparent 58%),
+    linear-gradient(180deg, #55617B 0%, #48536B 100%);
+  color: var(--text-light);
+}
+
+/* Real organic cotton-paper noise + soft inner sheet vignette */
 .paper-section::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.26;
-  background-image: radial-gradient(rgba(58, 56, 60, 0.045) 1px, transparent 0);
-  background-size: 18px 18px;
+  opacity: 0.085;
+  background-image: var(--paper-noise);
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+.paper-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 100% 70% at 50% 50%, transparent 52%, rgba(168, 152, 138, 0.08) 100%);
+}
+
+.paper-section--slate::before {
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+.paper-section--slate::after {
+  background: radial-gradient(ellipse 95% 75% at 50% 45%, rgba(250, 246, 242, 0.05) 0%, rgba(28, 34, 48, 0.22) 100%);
 }
 
 .paper-section > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
-/* Torn Paper Dividers between alternating sections */
+/* Background Parallax Calligraphic Watermark */
+.section-watermark {
+  position: absolute !important;
+  top: 34px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 118px;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: rgba(85, 97, 123, 0.048);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1 !important;
+  will-change: transform;
+}
+
+.paper-section--slate .section-watermark {
+  color: rgba(250, 246, 242, 0.055);
+}
+
+/* Tactile Multi-Layered Torn Paper Dividers */
 .torn-divider {
   position: relative;
   display: block;
   width: 100%;
-  height: 28px;
+  height: 30px;
   margin-top: -1px;
   margin-bottom: -1px;
   line-height: 0;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .torn-divider svg {
   width: 100%;
   height: 100%;
   display: block;
+  filter: drop-shadow(0 -3px 5px rgba(58, 56, 60, 0.065));
 }
 
 .torn-divider--hero-to-cream {
-  margin-top: -26px;
-  height: 28px;
+  margin-top: -28px;
+  height: 30px;
+  background: transparent;
 }
 
 .torn-divider--cream-to-blush {
@@ -198,6 +289,18 @@ a {
 
 .torn-divider--blush-to-cream {
   background-color: var(--bg-blush);
+}
+
+.torn-divider--blush-to-slate {
+  background-color: var(--bg-blush);
+}
+
+.torn-divider--slate-to-blush {
+  background-color: #48536B;
+}
+
+.torn-divider--cream-to-slate-evening {
+  background-color: var(--bg-cream);
 }
 
 /* Shared Typography Helpers */
@@ -241,11 +344,42 @@ a {
   line-height: 1.65;
 }
 
+.paper-section--slate .eyebrow {
+  color: var(--gold-soft);
+}
+
+.paper-section--slate .section-title {
+  color: var(--text-light);
+}
+
+.paper-section--slate .section-title em {
+  color: #DFCFAF;
+}
+
+.paper-section--slate .section-lead {
+  color: var(--text-light-muted);
+}
+
 .hairline {
   width: 72px;
   height: 1px;
   margin: 18px auto;
   background: linear-gradient(90deg, transparent, var(--accent-line-strong), transparent);
+}
+
+.paper-section--slate .hairline {
+  background: linear-gradient(90deg, transparent, rgba(203, 185, 155, 0.72), transparent);
+}
+
+.btn--cream {
+  background-color: var(--bg-cream);
+  color: var(--accent);
+  border: 1px solid rgba(250, 246, 242, 0.85);
+  box-shadow: 0 8px 22px rgba(24, 28, 38, 0.22);
+}
+
+.btn--cream:hover {
+  background-color: #FFFFFF;
 }
 
 /* Delicate Editorial Buttons with Couture Satin Shimmer */

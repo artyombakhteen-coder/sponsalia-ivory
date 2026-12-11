@@ -18,13 +18,19 @@ window.SponsaliaPreloader = (function () {
     const guest = rawGuest.slice(0, 60);
     const preloaderGuest = document.getElementById('preloaderGuest');
     const heroGuest = document.getElementById('heroGuest');
-    const rsvpGuestNote = document.getElementById('rsvpGuestNote');
-    const rsvpName = document.getElementById('rsvpName');
+    const invitePersonalCard = document.getElementById('invitePersonalCard');
+    const invitePersonalName = document.getElementById('invitePersonalName');
+    const anketaGuestNote = document.getElementById('anketaGuestNote');
+    const anketaName = document.getElementById('anketaName');
 
     if (preloaderGuest) preloaderGuest.textContent = `${guest}, это приглашение для вас`;
-    if (heroGuest) heroGuest.textContent = `Дорогая(ой) ${guest},`;
-    if (rsvpGuestNote) rsvpGuestNote.textContent = `${guest}, будем счастливы видеть вас`;
-    if (rsvpName && !rsvpName.value) rsvpName.value = guest;
+    if (heroGuest) heroGuest.textContent = `Для вас, ${guest}`;
+    if (invitePersonalCard && invitePersonalName) {
+      invitePersonalName.textContent = `${guest}, будем счастливы видеть вас`;
+      invitePersonalCard.hidden = false;
+    }
+    if (anketaGuestNote) anketaGuestNote.textContent = `${guest}, будем счастливы видеть вас`;
+    if (anketaName && !anketaName.value) anketaName.value = guest;
   }
 
   function populateSparks() {
@@ -181,21 +187,20 @@ window.SponsaliaPreloader = (function () {
 
     const preloader = document.getElementById('preloader');
     const bowBtn = document.getElementById('preloaderBowBtn');
-
     if (!preloader) {
       document.body.classList.remove('is-locked');
-      if (window.SponsaliaScroll) window.SponsaliaScroll.revealHero();
       return;
     }
 
-    preloader.addEventListener('click', openInvitation);
     if (bowBtn) {
       bowBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         openInvitation();
       });
     }
+
+    preloader.addEventListener('click', openInvitation);
   }
 
-  return { init, openInvitation };
+  return { init, open: openInvitation };
 })();
